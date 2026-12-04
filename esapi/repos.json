@@ -1,9 +1,17 @@
 {
-  "updated": "2026-10-12",
+  "updated": "2026-12-04",
   "title": "My ESAPI & ARIA toolbox",
   "author": "Maximilian Grohmann",
   "url": "https://kiragroh.github.io/esapi/",
   "repositories": [
+    {
+      "repo": "Kiragroh/ESAPI-Workshops",
+      "title": "ESAPI Workshops · Leipzig 2026",
+      "category": "Launch & develop",
+      "why": "Workshop scripts from the Leipzig ESAPI Workshop 2026, the extra helpers requested there (insert couch, marker cross, HU threshold structure) and my older small examples. Use Discussions for questions and exchange.",
+      "origin": "own",
+      "url": "https://github.com/Kiragroh/ESAPI-Workshops"
+    },
     {
       "repo": "Kiragroh/PAM-BAM",
       "title": "PAM / BAM",
@@ -201,6 +209,11 @@
       "url": "https://docs.developer.varian.com/"
     },
     {
+      "title": "Varian Innovation Center",
+      "description": "Sign in to download the ESAPI installation files and developer resources. Account required.",
+      "url": "https://developer.varian.com/s/login/"
+    },
+    {
       "title": "Varian API Book",
       "description": "Background, examples and interface concepts.",
       "url": "https://varianapis.github.io/VarianApiBook.pdf"
@@ -209,6 +222,11 @@
       "title": "Medical Affairs community catalogue",
       "description": "Community-developed tools and the original terms of use.",
       "url": "https://medicalaffairs.varian.com/esapi-projects"
+    },
+    {
+      "title": "Medical Affairs plan studies",
+      "description": "Example plans to download and load as references, next to RapidPlan models and clinical-goal templates.",
+      "url": "https://medicalaffairs.varian.com/practitioner-aids/plan-studies/"
     },
     {
       "title": "Medical Affairs Applied Solutions",
