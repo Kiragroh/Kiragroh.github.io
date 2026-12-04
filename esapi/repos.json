@@ -40,9 +40,9 @@
       "repo": "Kiragroh/ESAPI_SingleFilePlugins",
       "title": "Single-file plug-ins",
       "category": "Launch & develop",
-      "why": "Small, focused examples to inspect, adapt and understand before building a larger application.",
+      "why": "Small, focused examples to inspect, adapt and understand before building a larger application. Archived; the source now lives in the Legacy folder of ESAPI-Workshops.",
       "origin": "own",
-      "url": "https://github.com/Kiragroh/ESAPI_SingleFilePlugins"
+      "url": "https://github.com/Kiragroh/ESAPI-Workshops/tree/main/Legacy/ESAPI_SingleFilePlugins"
     },
     {
       "repo": "Kiragroh/ClearPlan-OpenSource",
@@ -72,17 +72,17 @@
       "repo": "Kiragroh/ESAPI_Beam-Namer",
       "title": "Beam Namer",
       "category": "Planning & structures",
-      "why": "A compact example of turning a local naming convention into a repeatable tool.",
+      "why": "A compact example of turning a local naming convention into a repeatable tool. Archived; the source now lives in the Legacy folder of ESAPI-Workshops.",
       "origin": "own",
-      "url": "https://github.com/Kiragroh/ESAPI_Beam-Namer"
+      "url": "https://github.com/Kiragroh/ESAPI-Workshops/tree/main/Legacy/ESAPI_Beam-Namer"
     },
     {
       "repo": "Kiragroh/ESAPI_DataMiner_PortalDosimetry",
       "title": "Portal Dosimetry Data Miner",
       "category": "Data & DICOM",
-      "why": "Mine analysed portal-dosimetry fields and build custom evaluations.",
+      "why": "Mine analysed portal-dosimetry fields and build custom evaluations. Archived; the source now lives in the Legacy folder of ESAPI-Workshops.",
       "origin": "own",
-      "url": "https://github.com/Kiragroh/ESAPI_DataMiner_PortalDosimetry"
+      "url": "https://github.com/Kiragroh/ESAPI-Workshops/tree/main/Legacy/ESAPI_DataMiner_PortalDosimetry"
     },
     {
       "repo": "redcurry/EsapiEssentials",
