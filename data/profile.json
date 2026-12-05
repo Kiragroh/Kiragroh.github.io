@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:23:35.219Z",
+  "generatedAt": "2026-12-05T05:23:56.424Z",
   "profile": {
     "name": "Maximilian Grohmann",
     "role": "Medical Informatics Specialist",
@@ -31,24 +31,6 @@
       "language": "C#",
       "stars": 4,
       "updated": "2026-11-27T07:47:44Z",
-      "topics": []
-    },
-    {
-      "name": "dicom-srs-analyzer",
-      "url": "https://github.com/Kiragroh/dicom-srs-analyzer",
-      "description": "Automated SRS quality metrics pipeline with 6D shift analysis and DICOM export",
-      "language": "Python",
-      "stars": 2,
-      "updated": "2026-08-26T05:43:07Z",
-      "topics": []
-    },
-    {
-      "name": "Python_WinstonLutzAnalyzer",
-      "url": "https://github.com/Kiragroh/Python_WinstonLutzAnalyzer",
-      "description": "GUI for pyLinac WLT for Isocenter-Single-Target and Off-Isocenter-Multi-Target ",
-      "language": "Python",
-      "stars": 1,
-      "updated": "2026-09-25T21:37:00Z",
       "topics": []
     },
     {
@@ -84,6 +66,32 @@
       "stars": 1,
       "updated": "2026-10-30T09:29:21Z",
       "topics": []
+    },
+    {
+      "name": "ARIA-API_CustomerRepo",
+      "url": "https://github.com/Kiragroh/ARIA-API_CustomerRepo",
+      "description": "ARIA FHIR API installation experience and guidance",
+      "language": "Python",
+      "stars": 7,
+      "updated": "2026-08-18T08:06:03Z",
+      "topics": []
+    },
+    {
+      "name": "ESAPI-Workshops",
+      "url": "https://github.com/Kiragroh/ESAPI-Workshops",
+      "description": "ESAPI (Varian Eclipse Scripting API) workshop scripts: Leipzig Workshop 2026 package, extra helpers, legacy examples, and community contributions",
+      "language": "C#",
+      "stars": 3,
+      "updated": "2026-12-04T09:12:47Z",
+      "topics": [
+        "csharp",
+        "eclipse",
+        "esapi",
+        "medical-physics",
+        "radiotherapy",
+        "varian",
+        "workshop"
+      ]
     }
   ],
   "scripts": [
@@ -91,15 +99,6 @@
       "id": "aria",
       "title": "ARIA · interfaces & data",
       "repositories": [
-        {
-          "name": "ARIA-API_CustomerRepo",
-          "url": "https://github.com/Kiragroh/ARIA-API_CustomerRepo",
-          "description": "ARIA FHIR API installation experience and guidance",
-          "language": "Python",
-          "stars": 7,
-          "updated": "2026-08-18T08:06:03Z",
-          "topics": []
-        },
         {
           "name": "ARIA18-Throughput-Collector",
           "url": "https://github.com/Kiragroh/ARIA18-Throughput-Collector",
@@ -161,7 +160,7 @@
           "description": "BinaryPlugin_Simply change your Beam/Field IDs with the nomenclature of your choice.",
           "language": "C#",
           "stars": 8,
-          "updated": "2026-06-04T07:33:23Z",
+          "updated": "2026-12-04T08:52:42Z",
           "topics": []
         },
         {
@@ -170,7 +169,7 @@
           "description": "Little selection of ready-to-go SingleFilePlugins for Eclipse that you have to try.",
           "language": "C#",
           "stars": 1,
-          "updated": "2026-06-04T07:33:54Z",
+          "updated": "2026-12-04T08:52:38Z",
           "topics": []
         },
         {
@@ -179,7 +178,7 @@
           "description": "Standalone-Console-App_Mine all analysed PortalDosimetry Fields and make custom evaluations too",
           "language": "C#",
           "stars": 6,
-          "updated": "2026-06-04T07:33:38Z",
+          "updated": "2026-12-04T08:52:53Z",
           "topics": []
         }
       ]
