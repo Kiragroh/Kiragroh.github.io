@@ -1,192 +1,314 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Maximilian Grohmann — Medical Informatics Specialist, medical physicist and builder of safe automation for radiotherapy, ARIA SQL, DICOM, HL7/FHIR, clinical networking and AI." />
-  <meta property="og:title" content="Maximilian Grohmann — Clinical AI, Radiotherapy Automation & Medical Informatics" />
-  <meta property="og:description" content="Medical physicist turned medical informatics specialist. Radiotherapy, ARIA SQL, DICOM, HL7/FHIR, RayStation scripting, web services, clinical networking, AI validation and workflow tooling." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" href="assets/github-avatar.png" />
-  <meta property="og:image" content="https://kiragroh.github.io/assets/github-avatar.png" />
-  <meta name="theme-color" content="#08090a" />
-  <title>Maximilian Grohmann — Clinical AI & Medical Informatics</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maximilian Grohmann · Medical physics and clinical software</title>
+  <meta name="description" content="Maximilian Grohmann, medical physicist and medical informatics specialist in Leipzig. Open-source tools for radiotherapy: ESAPI, ARIA, RayStation scripting, DICOM and interfaces.">
+  <meta property="og:title" content="Maximilian Grohmann · Medical physics and clinical software">
+  <meta property="og:description" content="Open-source tools for radiotherapy: ESAPI, ARIA, RayStation scripting, DICOM and interfaces.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kiragroh.github.io/assets/github-avatar.png">
+  <meta name="theme-color" content="#008ac9">
+  <link rel="icon" type="image/png" href="assets/github-avatar.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #08090a; --bg-deep: #010102; --panel: #0f1011;
-      --surface: rgba(255,255,255,.035); --surface-2: rgba(255,255,255,.055);
-      --text: #f7f8f8; --muted: #d0d6e0; --subtle: #8a8f98; --quiet: #62666d;
-      --border: rgba(255,255,255,.08); --border-soft: rgba(255,255,255,.05);
-      --accent: #7170ff; --accent-strong: #5e6ad2; --cyan: #55d6ff; --green: #10b981; --teal: #2dd4bf;
-      --max: 1180px; --radius: 16px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-feature-settings: "cv01", "ss03"; color: var(--text); line-height: 1.55; min-height: 100vh;
-      background:
-        radial-gradient(circle at 18% -5%, rgba(113,112,255,.22), transparent 31%),
-        radial-gradient(circle at 82% 16%, rgba(85,214,255,.12), transparent 28%),
-        radial-gradient(circle at 65% 76%, rgba(45,212,191,.10), transparent 28%),
-        linear-gradient(180deg, var(--bg-deep), var(--bg) 34%, #090b0f 100%);
-    }
-    a { color: inherit; text-decoration: none; } a:hover { color: var(--text); }
-    body > header, body > main, body > footer { position:relative; z-index:1; }
-    .hero-silhouette { position:absolute; right:0; bottom:0; z-index:0; width:min(28vw,360px); height:100%; overflow:hidden; pointer-events:none; opacity:.16; mask-image:linear-gradient(to bottom,#000 60%,transparent 100%); }
-    .hero-silhouette img { position:absolute; top:0; left:50%; height:140%; width:auto; max-width:none; transform:translateX(-45%); filter:grayscale(1) sepia(.4) hue-rotate(155deg) saturate(1.8); }
-    .hero > .container { position:relative; z-index:1; }
-    @media (max-width:1100px) { .hero-silhouette { display:none; } }
-    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(8,9,10,.74); border-bottom: 1px solid var(--border-soft); }
-    nav { min-height: 68px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:600; letter-spacing:-.02em; }
-    .mark { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg, rgba(113,112,255,.95), rgba(16,185,129,.82)); box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 18px 40px rgba(94,106,210,.24); font-family:'JetBrains Mono', monospace; font-size:13px; }
-    .navlinks { display:flex; align-items:center; gap:18px; color:var(--muted); font-size:13px; font-weight:510; }
-    .navlinks a { color:var(--muted); }
-    .lang-toggle { min-height:32px; padding:5px 9px; border:1px solid var(--border); border-radius:999px; background:rgba(255,255,255,.025); color:var(--muted); cursor:pointer; font:510 12px 'Inter', system-ui, sans-serif; }
-    .lang-toggle:hover { color:var(--text); background:rgba(255,255,255,.055); }
-    .hero { padding: 94px 0 68px; overflow:hidden; }
-    .eyebrow { display:inline-flex; align-items:center; gap:9px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:rgba(255,255,255,.025); color:var(--muted); font-size:12px; font-weight:510; margin-bottom:24px; }
-    .dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 18px rgba(16,185,129,.7); }
-    h1 { margin:0; max-width:850px; font-size:clamp(44px,7vw,82px); line-height:.96; letter-spacing:-.052em; font-weight:650; }
-    .gradient-text { background:linear-gradient(95deg,#fff 0%,#d0d6e0 38%,#8d8cff 73%,#a7f3d0 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .hero-copy { margin:26px 0 0; max-width:720px; color:var(--muted); font-size:clamp(18px,2vw,22px); line-height:1.58; letter-spacing:-.015em; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
-    .btn { min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:10px 16px; border-radius:8px; border:1px solid var(--border); color:var(--muted); background:rgba(255,255,255,.025); font-size:14px; font-weight:510; transition:transform .18s ease, background .18s ease, border-color .18s ease; }
-    .btn:hover { transform:translateY(-1px); background:rgba(255,255,255,.055); border-color:rgba(255,255,255,.16); }
-    .btn.primary { background:var(--accent-strong); color:#fff; border-color:rgba(255,255,255,.14); box-shadow:0 20px 48px rgba(94,106,210,.28); }
-    .terminal-card, .profile-card, .card { border:1px solid var(--border); background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.022)); border-radius:var(--radius); box-shadow:0 0 0 1px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.05); }
-    .hero-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:22px; margin-top:54px; }
-    .terminal-top { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--border-soft); color:var(--subtle); font-size:12px; font-family:'JetBrains Mono',monospace; }
-    .traffic { display:flex; gap:7px; } .traffic i { width:9px; height:9px; border-radius:50%; background:#34343a; display:block; }
-    .terminal-body { padding:22px; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:13px; color:var(--muted); min-height:264px; }
-    .line { display:block; margin:0 0 13px; } .prompt { color:var(--accent); } .value { color:var(--text); } .comment { color:var(--quiet); }
-    .profile-card { position:relative; overflow:hidden; padding:22px; display:flex; flex-direction:column; justify-content:space-between; min-height:314px; }
-    .profile-card::before { content:""; position:absolute; inset:-1px -1px auto auto; width:76%; height:58%; background:radial-gradient(circle at 70% 25%, rgba(85,214,255,.16), transparent 42%), radial-gradient(circle at 55% 62%, rgba(113,112,255,.18), transparent 48%); pointer-events:none; }
-    .profile-card > * { position:relative; z-index:1; }
-    .portrait-frame { position:relative; width:132px; height:132px; margin:-6px 0 18px; border-radius:32px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:linear-gradient(145deg, rgba(113,112,255,.18), rgba(45,212,191,.08)); box-shadow:0 28px 70px rgba(0,0,0,.38), 0 0 58px rgba(85,214,255,.12); }
-    .portrait-frame::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 46%, rgba(8,9,10,.58)); pointer-events:none; }
-    .portrait-frame img { width:100%; height:100%; object-fit:cover; object-position:50% 8%; transform:scale(1.34) translateY(7%); filter:saturate(.9) contrast(1.06); }
-    .profile-card h2 { margin:0 0 8px; font-size:24px; letter-spacing:-.03em; font-weight:510; } .profile-card p { margin:0; color:var(--subtle); }
-    .mini-list { display:grid; gap:9px; margin-top:22px; } .mini { display:flex; justify-content:space-between; gap:20px; color:var(--subtle); font-size:13px; border-top:1px solid var(--border-soft); padding-top:9px; } .mini strong { color:var(--muted); font-weight:510; text-align:right; }
-    section { padding:78px 0; } .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:26px; } .section-head h2 { margin:0; font-size:clamp(30px,4vw,48px); line-height:1; letter-spacing:-.035em; font-weight:560; } .section-head p { margin:0; color:var(--subtle); max-width:540px; }
-    .grid { display:grid; gap:16px; } .grid.cols-4 { grid-template-columns:repeat(4,1fr); } .grid.cols-3 { grid-template-columns:repeat(3,1fr); } .grid.cols-2 { grid-template-columns:repeat(2,1fr); }
-    .card { padding:22px; } .card h3 { margin:0 0 10px; font-size:19px; letter-spacing:-.02em; font-weight:590; } .card p { margin:0; color:var(--subtle); font-size:15px; }
-    .icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:rgba(113,112,255,.12); border:1px solid rgba(113,112,255,.24); color:#b9b8ff; margin-bottom:16px; font-family:'JetBrains Mono',monospace; }
-    .tagrow { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; } .tag { font-size:12px; color:var(--muted); border:1px solid #23252a; border-radius:999px; padding:5px 9px; background:rgba(255,255,255,.018); }
-    .timeline { display:grid; gap:14px; } .event { display:grid; grid-template-columns:150px 1fr; gap:22px; padding:22px; border:1px solid var(--border); border-radius:var(--radius); background:rgba(255,255,255,.025); } .when { color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:13px; } .event h3 { margin:0 0 6px; font-size:18px; font-weight:590; } .event p { margin:0; color:var(--subtle); }
-    .repo { display:flex; flex-direction:column; gap:14px; min-height:220px; } .repo-top { display:flex; justify-content:space-between; gap:16px; align-items:start; } .repo a { color:var(--text); } .lang { color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:12px; white-space:nowrap; } .repo .stars { color:var(--quiet); font-size:12px; margin-top:auto; }
-    .pub-list { display:grid; gap:12px; } .pub { display:grid; grid-template-columns:70px 1fr; gap:16px; padding:18px; border:1px solid var(--border-soft); border-radius:12px; background:rgba(255,255,255,.018); } .pub-year { color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:13px; } .pub a { color:var(--muted); } .pub a:hover { color:var(--text); }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; } .stat { padding:18px; border:1px solid var(--border); border-radius:14px; background:rgba(255,255,255,.025); } .stat b { display:block; font-size:30px; letter-spacing:-.04em; } .stat span { color:var(--subtle); font-size:13px; }
-    footer { padding:46px 0 64px; border-top:1px solid var(--border-soft); color:var(--subtle); } .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; } .footer-links { display:flex; gap:14px; flex-wrap:wrap; } .footer-links a { color:var(--muted); }
-    @media (max-width:980px){ .hero-grid,.grid.cols-4,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}nav{height:auto;padding:10px 0;flex-wrap:wrap;align-items:flex-start}.brand{min-height:44px}.navlinks{display:flex;width:100%;gap:10px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:0 0 2px}.navlinks::-webkit-scrollbar{display:none}.navlinks a,.navlinks .lang-toggle{min-height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.025);padding:6px 10px;flex:0 0 auto}.section-head{display:block}.section-head p{margin-top:12px}.event,.pub{grid-template-columns:1fr;gap:8px}.stats{grid-template-columns:1fr} }
-    @media (max-width:560px){ .container{padding:0 18px}.hero{padding-top:48px}.actions{display:grid;grid-template-columns:1fr}.actions .btn{width:100%}.terminal-body{font-size:12px} }
-    @media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important;transition:none!important} }
-
-    body > header { position:sticky; z-index:20; }
-    section[id] { scroll-margin-top:90px; }
-    .mark { width:44px; height:44px; border-radius:12px; object-fit:cover; background:var(--panel); box-shadow:none; border:1px solid var(--border); }
-    .hero { position:relative; isolation:isolate; padding:68px 0 38px; }
-    .hero-copy { max-width:840px; font-size:clamp(17px,1.8vw,20px); }
-    .hero-grid { margin:0 0 24px; }
-    #projects { padding-top:32px; }
-    .section-kicker { color:var(--cyan)!important; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; margin:0 0 14px!important; }
-    .repo { min-width:0; min-height:280px; gap:16px; transition:border-color .18s ease,background .18s ease; }
-    .repo:hover { border-color:rgba(113,112,255,.45); background:rgba(113,112,255,.055); }
-    .repo h3 { margin:0; font-size:21px; line-height:1.3; overflow-wrap:anywhere; }
-    .repo p { line-height:1.65; }
-    .repo-kicker { font-size:11px; color:var(--subtle); }
-    .repo-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--subtle); }
-    .repo-footer a { color:#b9b8ff; }
-    .scripts-head { margin:34px 0 16px; }
-    .scripts-head h3 { font-size:20px; margin:0 0 6px; }
-    .scripts-head p { margin:0; color:var(--subtle); font-size:14px; }
-    .script-groups { display:grid; gap:12px; }
-    .script-group { border:1px solid var(--border); border-radius:12px; background:rgba(255,255,255,.018); }
-    .script-group summary { cursor:pointer; padding:20px 22px; color:var(--muted); font-weight:500; }
-    .script-group summary::marker { color:var(--accent); }
-    .script-count { float:right; font:12px 'JetBrains Mono',monospace; padding:4px 8px; border:1px solid var(--border); border-radius:6px; }
-    .script-group[open] summary { border-bottom:1px solid var(--border); }
-    .script-list { list-style:disc; margin:0; padding:8px 26px 12px 42px; }
-    .script-list li { padding:14px 0; border-bottom:1px solid var(--border-soft); }
-    .script-list li:last-child { border-bottom:0; }
-    .script-list li::marker { color:var(--accent); }
-    .script-list a { font-weight:500; overflow-wrap:anywhere; }
-    .script-list p { margin:5px 0 0; color:var(--subtle); font-size:14px; }
-    .toolbox-link { display:inline-block; color:#b9b8ff; padding:0 24px 22px; font-size:14px; }
-    .stats { margin-top:24px; }
-    .stat { padding:14px 18px; background:transparent; }
-    .stat b { font-size:22px; }
-    .pub-meta { color:var(--subtle); font-size:12px; margin-top:7px; }
-    .orcid-link { margin-top:22px; }
-    a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid var(--cyan); outline-offset:5px; border-radius:4px; }
-    @media (min-width:701px) and (max-width:1100px) { #repoGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (max-width:700px) { #repoGrid { grid-template-columns:minmax(0,1fr); }.repo{min-height:240px}section[id]{scroll-margin-top:140px}.script-group summary{padding:18px 16px;font-size:14px}.brand{font-size:15px} }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <header>
-    <div class="container"><nav aria-label="Main navigation"><a class="brand" href="#top" aria-label="Maximilian Grohmann home"><img class="mark" src="assets/github-avatar.png" alt="" width="44" height="44"><span>Maximilian Grohmann</span></a><div class="navlinks"><a href="#projects">GitHub projects</a><a href="#publications">Publications</a><a href="#focus">Focus</a><a href="#interoperability">Interop</a><a href="#cv">CV</a><a href="#contact">Links</a><button id="langToggle" class="lang-toggle" type="button" aria-label="Sprache auf Deutsch umschalten">DE</button></div></nav></div>
-  </header>
-  <main id="top">
-    <section class="hero"><div class="hero-silhouette" aria-hidden="true"><img src="assets/max-hoodie-profile-20261013.png" alt="" width="1024" height="1536"></div><div class="container"><div class="eyebrow"><span class="dot"></span> Medical Informatics Specialist · Leipzig</div><h1><span class="gradient-text">Clinical precision,</span><br> built into software.</h1><p class="hero-copy">I’m Maximilian Grohmann — medical physicist and medical informatics specialist working where radiotherapy, patient safety, ARIA database queries, DICOM workflows, HL7/FHIR interfaces, web services, clinical networking, automation and applied AI meet real clinical constraints.</p><div class="actions"><a class="btn primary" href="#projects">Explore GitHub projects <span aria-hidden="true">↓</span></a><a class="btn" href="https://github.com/Kiragroh" target="_blank" rel="noreferrer">GitHub</a><a class="btn" href="https://www.linkedin.com/in/maximilian-grohmann-b70588b1" target="_blank" rel="noreferrer">LinkedIn</a><a class="btn" href="https://orcid.org/0000-0002-6909-811X" target="_blank" rel="noreferrer">ORCID</a></div>
-      </div></section>
-    <section id="projects"><div class="container"><div class="section-head"><div><p class="section-kicker">OPEN SOURCE</p><h2>GitHub projects</h2></div><p>Selected public software projects from my GitHub profile. Other ongoing scientific projects are not listed here.</p></div>
-      <div id="repoGrid" class="grid cols-3"><!-- pinned-repos:start -->
-<article class="card repo"><div class="repo-top"><span class="repo-kicker">Pinned on GitHub</span><span class="lang">C#</span></div><h3><a href="https://github.com/Kiragroh/QuickLook-DicomRT" target="_blank" rel="noreferrer">QuickLook-DicomRT<span aria-hidden="true"> ↗</span></a></h3><p>Fast Windows QuickLook preview for DICOM images and radiotherapy: MPR, RT structures, dose, MLC, DVH, 3D, registration and full tag search.</p><div class="repo-footer"><span>★ 3</span><a href="https://github.com/Kiragroh/QuickLook-DicomRT" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></div></article>
-<article class="card repo"><div class="repo-top"><span class="repo-kicker">Pinned on GitHub</span><span class="lang">Python</span></div><h3><a href="https://github.com/Kiragroh/dicom-srs-analyzer" target="_blank" rel="noreferrer">dicom-srs-analyzer<span aria-hidden="true"> ↗</span></a></h3><p>Automated SRS quality metrics pipeline with 6D shift analysis and DICOM export</p><div class="repo-footer"><span>★ 2</span><a href="https://github.com/Kiragroh/dicom-srs-analyzer" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></div></article>
-<article class="card repo"><div class="repo-top"><span class="repo-kicker">Pinned on GitHub</span><span class="lang">Python</span></div><h3><a href="https://github.com/Kiragroh/Python_WinstonLutzAnalyzer" target="_blank" rel="noreferrer">Python_WinstonLutzAnalyzer<span aria-hidden="true"> ↗</span></a></h3><p>GUI for pyLinac WLT for Isocenter-Single-Target and Off-Isocenter-Multi-Target </p><div class="repo-footer"><span>★ 1</span><a href="https://github.com/Kiragroh/Python_WinstonLutzAnalyzer" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></div></article>
-<article class="card repo"><div class="repo-top"><span class="repo-kicker">Pinned on GitHub</span><span class="lang">Python</span></div><h3><a href="https://github.com/Kiragroh/STOPSTORM-VOI-Mapper" target="_blank" rel="noreferrer">STOPSTORM-VOI-Mapper<span aria-hidden="true"> ↗</span></a></h3><p>Local LLM-assisted radiotherapy VOI name proposals with duplicate guards and human review. Research use; no clinical data.</p><div class="repo-footer"><span>★ 0</span><a href="https://github.com/Kiragroh/STOPSTORM-VOI-Mapper" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></div></article>
-<article class="card repo"><div class="repo-top"><span class="repo-kicker">Pinned on GitHub</span><span class="lang">PowerShell</span></div><h3><a href="https://github.com/Kiragroh/offline-backup-guard" target="_blank" rel="noreferrer">offline-backup-guard<span aria-hidden="true"> ↗</span></a></h3><p>Windows desktop and tray app for scheduled USB backups, offline disk protection, file versions and actionable health reports.</p><div class="repo-footer"><span>★ 0</span><a href="https://github.com/Kiragroh/offline-backup-guard" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></div></article>
-<article class="card repo"><div class="repo-top"><span class="repo-kicker">Pinned on GitHub</span><span class="lang">Python</span></div><h3><a href="https://github.com/Kiragroh/PAM-BAM" target="_blank" rel="noreferrer">PAM-BAM<span aria-hidden="true"> ↗</span></a></h3><p>Read-only PAM and BAM aperture modulation: single and dual layer MLC, Python/RayStation and C#/ESAPI source.</p><div class="repo-footer"><span>★ 1</span><a href="https://github.com/Kiragroh/PAM-BAM" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></div></article>
-<!-- pinned-repos:end --></div>
-      <div class="scripts-head"><h3>More ARIA &amp; ESAPI tools</h3><p>Smaller tools, scripts and examples from clinical workflows. Expand a category to explore.</p></div>
-      <div id="scriptGroups" class="script-groups"><!-- script-groups:start -->
-<details class="script-group"><summary><span>ARIA · interfaces &amp; data</span><span class="script-count">3</span></summary><ul class="script-list"><li><a href="https://github.com/Kiragroh/ARIA-API_CustomerRepo" target="_blank" rel="noreferrer">ARIA-API_CustomerRepo <span aria-hidden="true">↗</span></a><p>ARIA FHIR API installation experience and guidance</p></li><li><a href="https://github.com/Kiragroh/ARIA18-Throughput-Collector" target="_blank" rel="noreferrer">ARIA18-Throughput-Collector <span aria-hidden="true">↗</span></a><p>Portable ARIA 18+ SSRS collector for radiotherapy throughput and clinic comparison</p></li><li><a href="https://github.com/Kiragroh/ESAPI_DICOMrt-Mining" target="_blank" rel="noreferrer">ESAPI_DICOMrt-Mining <span aria-hidden="true">↗</span></a><p>Excel-driven DICOM-RT bulk export from Varian ARIA via ESAPI and DCMTK.</p></li></ul></details>
-<details class="script-group"><summary><span>ESAPI · planning &amp; quality</span><span class="script-count">5</span></summary><ul class="script-list"><li><a href="https://github.com/Kiragroh/ESAPI-Runner-Hub" target="_blank" rel="noreferrer">ESAPI-Runner-Hub <span aria-hidden="true">↗</span></a><p>Portable vendor-free Windows launcher with fast ESAPI patient search and isolated runner processes</p></li><li><a href="https://github.com/Kiragroh/ClearPlan-OpenSource" target="_blank" rel="noreferrer">ClearPlan-OpenSource <span aria-hidden="true">↗</span></a><p>Open-source framework for automated radiotherapy plan review with PQM evaluation, DVH visualization, and failure-mode logging.</p></li><li><a href="https://github.com/Kiragroh/ESAPI_Beam-Namer" target="_blank" rel="noreferrer">ESAPI_Beam-Namer <span aria-hidden="true">↗</span></a><p>BinaryPlugin_Simply change your Beam/Field IDs with the nomenclature of your choice.</p></li><li><a href="https://github.com/Kiragroh/ESAPI_SingleFilePlugins" target="_blank" rel="noreferrer">ESAPI_SingleFilePlugins <span aria-hidden="true">↗</span></a><p>Little selection of ready-to-go SingleFilePlugins for Eclipse that you have to try.</p></li><li><a href="https://github.com/Kiragroh/ESAPI_DataMiner_PortalDosimetry" target="_blank" rel="noreferrer">ESAPI_DataMiner_PortalDosimetry <span aria-hidden="true">↗</span></a><p>Standalone-Console-App_Mine all analysed PortalDosimetry Fields and make custom evaluations too</p></li></ul><a class="toolbox-link" href="esapi/">Explore the full ESAPI toolbox <span aria-hidden="true">↗</span></a></details>
-<!-- script-groups:end --></div>
-      <div class="stats"><div class="stat"><b id="repoCount">49</b><span>public non-fork repositories</span></div><div class="stat"><b id="selectedCount">6</b><span>pinned projects</span></div><div class="stat"><b id="updatedAt">2026-10-30</b><span>Last synced · GitHub &amp; ORCID</span></div></div>
-    </div></section>
-    <section id="focus"><div class="container"><div class="section-head"><h2>Focus areas</h2><p>Hands-on engineering for clinical environments: pragmatic, safety-aware and close to real radiotherapy, IT and integration workflows.</p></div><div class="grid cols-4"><article class="card"><div class="icon">RT</div><h3>Radiotherapy automation</h3><p>Workflow tooling around treatment planning, plan review, dose metrics, SRS analytics, RayStation/TPS scripting and operational quality checks.</p><div class="tagrow"><span class="tag">ESAPI</span><span class="tag">RayStation scripting</span><span class="tag">ARIA</span><span class="tag">C#</span></div></article><article class="card"><div class="icon">DCM</div><h3>DICOM & medical imaging</h3><p>Clinical data pipelines for DICOM-RT, RTSTRUCT, dose grids, image geometry, ARIA SQL queries, export/import and robust data handling.</p><div class="tagrow"><span class="tag">DICOM-RT</span><span class="tag">ARIA DB / SQL</span><span class="tag">Python</span><span class="tag">Imaging</span></div></article><article class="card"><div class="icon">AI</div><h3>AI with guardrails</h3><p>Applied AI and coding-assistant workflows with attention to validation, privacy, reproducibility and patient safety.</p><div class="tagrow"><span class="tag">AI/LLMs</span><span class="tag">MONAI</span><span class="tag">Safety</span></div></article><article class="card"><div class="icon">IT</div><h3>Department IT</h3><p>Connecting clinical reality with maintainable software, interface design, department-to-hospital system integration, automation, documentation and data strategy.</p><div class="tagrow"><span class="tag">Automation</span><span class="tag">HL7/FHIR</span><span class="tag">Web services</span><span class="tag">Ops</span></div></article></div></div></section>
-    <section id="interoperability"><div class="container"><div class="section-head"><h2>Clinical interoperability</h2><p>Digitalization in a hospital department is often less about one perfect system and more about reliable bridges between many imperfect ones.</p></div><div class="grid cols-3"><article class="card"><div class="icon">SQL</div><h3>ARIA database work</h3><p>SQL-based querying and reporting around ARIA data, turning clinical system data into usable operational insight.</p><div class="tagrow"><span class="tag">ARIA DB</span><span class="tag">SQL</span><span class="tag">Reporting</span></div></article><article class="card"><div class="icon">API</div><h3>Interfaces & web services</h3><p>Creating interfaces between departmental, clinical and surrounding hospital systems — including HL7, FHIR and service-based integrations.</p><div class="tagrow"><span class="tag">HL7</span><span class="tag">FHIR</span><span class="tag">REST/Web services</span></div></article><article class="card"><div class="icon">NET</div><h3>Clinical networking</h3><p>Protocol-aware troubleshooting and coordination for real clinical communication: port releases, routing, firewalls and services across DICOM, SMB and other protocols.</p><div class="tagrow"><span class="tag">DICOM</span><span class="tag">SMB</span><span class="tag">Ports & firewalls</span></div></article></div></div></section>
-    <section id="cv"><div class="container"><div class="section-head"><h2>CV snapshot</h2><p>A compact public overview. Details can grow over time, while project and publication data are refreshed automatically.</p></div><div class="hero-grid" aria-label="Professional snapshot"><div class="terminal-card"><div class="terminal-top"><div class="traffic"><i></i><i></i><i></i></div><span>clinical-automation.sh</span></div><div class="terminal-body"><span class="line"><span class="prompt">$</span> profile --role</span><span class="line value">Medical Informatics Specialist @ Universitätsklinikum Leipzig</span><span class="line"><span class="prompt">$</span> domains --strong</span><span class="line value">Radiotherapy · ARIA SQL · DICOM · HL7/FHIR · Web Services · ESAPI · RayStation · Python · C# · Networks</span><span class="line"><span class="prompt">$</span> mission</span><span class="line comment">Build practical tools that make clinical workflows safer, clearer and more reproducible.</span></div></div><aside class="profile-card"><div><h2>Medical physics × informatics</h2><p>Almost a decade in clinical medical physics, now focused on department IT, digitalization, system interfaces, automation and AI-enabled workflows.</p></div><div class="mini-list"><div class="mini"><span>Current base</span><strong><a href="https://www.uniklinikum-leipzig.de/einrichtungen/strahlentherapie" target="_blank" rel="noreferrer">Strahlentherapie · UKL Leipzig</a></strong></div><div class="mini"><span>Clinical roots</span><strong><a href="https://www.uke.de/kliniken-institute/kliniken/strahlentherapie-radioonkologie/index.html" target="_blank" rel="noreferrer">Strahlentherapie &amp; Radioonkologie · UKE Hamburg</a></strong></div><div class="mini"><span>Education</span><strong>M.Sc. Medical Physics</strong></div></div></aside></div><div class="timeline"><article class="event"><div class="when">Now</div><div><h3>Medical Informatics Specialist · Universitätsklinikum Leipzig</h3><p>Department IT, digitalization, clinical system interfaces, ARIA database/SQL work, HL7/FHIR and web-service integration, network/protocol coordination, automation and AI-focused tooling in Leipzig.</p></div></article><article class="event"><div class="when">Before</div><div><h3>Medical Physicist · University Medical Center Hamburg-Eppendorf</h3><p>Clinical medical physics experience in radiotherapy with strong links to patient safety, TPS scripting, DICOM/SMB/networked workflows and technical workflow improvement.</p></div></article><article class="event"><div class="when">Education</div><div><h3>M.Sc. Medical Physics · Martin Luther University Halle-Wittenberg</h3><p>Formal background in medical physics, bridging physics, medicine, computation and quality assurance.</p></div></article></div></div></section>
+<a class="skip" href="#projects" data-i18n="skip">Skip to the projects</a>
 
-    <section id="publications"><div class="container"><div class="section-head"><h2>Recent publications</h2><p>Automatically refreshed from ORCID. Selected work covers radiation oncology, SBRT/SRS, AI autocontouring, patient safety and clinical practice.</p></div><div id="pubList" class="pub-list"><!-- publications:start -->
-<article class="pub"><div class="pub-year">2026</div><div><a href="https://doi.org/10.3389/fonc.2026.1962214" target="_blank" rel="noreferrer">Sex- and gender-related aspects of patient safety in radiation oncology: a scoping review</a><div class="pub-meta">Frontiers in Oncology · <time datetime="2026-10-27">2026-10-27</time></div></div></article>
-<article class="pub"><div class="pub-year">2026</div><div><a href="https://doi.org/10.1007/s00066-026-02565-6" target="_blank" rel="noreferrer">Effects of intrafractional motion on targeting accuracy in frameless single-isocenter multi-target stereotactic radiosurgery</a><div class="pub-meta">Strahlentherapie und Onkologie · <time datetime="2026-07-03">2026-07-03</time></div></div></article>
-<article class="pub"><div class="pub-year">2026</div><div><a href="https://doi.org/10.1093/ehjcr/ytag414" target="_blank" rel="noreferrer">Electrical storm treated with radiation therapy in a patient with ischaemic cardiomyopathy and left ventricular thrombus: a case report</a><div class="pub-meta">European Heart Journal - Case Reports · <time datetime="2026-06-01">2026-06-01</time></div></div></article>
-<article class="pub"><div class="pub-year">2026</div><div><a href="https://doi.org/10.1007/s00066-025-02402-2" target="_blank" rel="noreferrer">Balancing barriers: Family, career, and gender equality in radiation oncology and radiation research—An interdisciplinary prospective survey among the young workforce</a><div class="pub-meta">Strahlentherapie und Onkologie · <time datetime="2026-06">2026-06</time></div></div></article>
-<article class="pub"><div class="pub-year">2026</div><div><a href="https://doi.org/10.1016/j.radonc.2026.111375" target="_blank" rel="noreferrer">Tumor control probability modeling of pulmonary metastases in oligometastatic head and neck squamous cell carcinoma treated with stereotactic body radiation therapy</a><div class="pub-meta">Radiotherapy and Oncology · <time datetime="2026-01-08">2026-01-08</time></div></div></article>
-<article class="pub"><div class="pub-year">2026</div><div><a href="https://doi.org/10.1016/j.phro.2026.100942" target="_blank" rel="noreferrer">An efficient automated approach for accumulated dose estimation in prostate cancer radiotherapy</a><div class="pub-meta">Physics and Imaging in Radiation Oncology · <time datetime="2026">2026</time></div></div></article>
-<article class="pub"><div class="pub-year">2025</div><div><a href="https://doi.org/10.1007/s00066-025-02444-6" target="_blank" rel="noreferrer">Current practices in peer review in German radiation oncology: a nationwide survey</a><div class="pub-meta">Strahlentherapie und Onkologie · <time datetime="2025-07-24">2025-07-24</time></div></div></article>
-<article class="pub"><div class="pub-year">2025</div><div><a href="https://doi.org/10.1007/s00066-025-02424-w" target="_blank" rel="noreferrer">Multicenter multiplatform pattern-of-practice analysis of single-isocenter multitarget stereotactic radiosurgery</a><div class="pub-meta">Strahlentherapie und Onkologie · <time datetime="2025-07-10">2025-07-10</time></div></div></article>
-<!-- publications:end --></div><a class="btn orcid-link" href="https://orcid.org/0000-0002-6909-811X" target="_blank" rel="noreferrer">Full publication list on ORCID <span aria-hidden="true">↗</span></a></div></section>
-    <section id="contact"><div class="container"><div class="section-head"><h2>Connect</h2><p>If radiotherapy automation, medical imaging, interoperability, clinical networking, patient safety or clinical AI workflows overlap with your work, these are the best public entry points.</p></div><div class="grid cols-3"><a class="card" href="https://github.com/Kiragroh" target="_blank" rel="noreferrer"><h3>GitHub</h3><p>Open-source projects, utilities and clinical workflow tooling.</p></a><a class="card" href="https://www.linkedin.com/in/maximilian-grohmann-b70588b1" target="_blank" rel="noreferrer"><h3>LinkedIn</h3><p>Professional profile and network.</p></a><a class="card" href="https://orcid.org/0000-0002-6909-811X" target="_blank" rel="noreferrer"><h3>ORCID</h3><p>Research identity and publication record.</p></a></div></div></section>
-  </main>
-  <footer><div class="container footer-inner"><div>© <span id="year"></span> Maximilian Grohmann · Built as a static GitHub Pages site.</div><div class="footer-links"><a href="#top">Top</a><a href="https://github.com/Kiragroh/Kiragroh.github.io" target="_blank" rel="noreferrer">Source</a><a href="data/profile.json" target="_blank">Profile data</a></div></div></footer>
-  <script src="i18n.js"></script>
-  <script type="module">
-    import { renderRepos, renderScripts, renderPublications } from './profile-view.mjs';
-    document.getElementById('year').textContent = new Date().getFullYear();
-    async function hydrate() {
-      try {
-        const res = await fetch('data/profile.json', { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        document.getElementById('repoCount').textContent = data.metrics?.publicRepositories ?? '—';
-        document.getElementById('selectedCount').textContent = data.repositories?.length ?? '—';
-        document.getElementById('updatedAt').textContent = data.generatedAt?.slice(0, 10) || '—';
-        if (data.repositories?.length) document.getElementById('repoGrid').innerHTML = renderRepos(data.repositories);
-        if (Array.isArray(data.scripts)) document.getElementById('scriptGroups').innerHTML = renderScripts(data.scripts);
-        if (data.publications?.length) document.getElementById('pubList').innerHTML = renderPublications(data.publications);
-      } catch (error) { console.warn('Profile data refresh unavailable; showing saved snapshot.', error); }
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Maximilian Grohmann</a>
+    <nav aria-label="Sections">
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#talks" data-i18n="nav.talks">Talks</a>
+      <a href="#publications" data-i18n="nav.publications">Publications</a>
+      <a href="#cv" data-i18n="nav.cv">CV</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="lang" id="langToggle" type="button" aria-label="Sprache auf Deutsch umschalten">DE</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Maximilian Grohmann</h1>
+        <p class="lead" data-i18n="hero.lead">Medical physicist and medical informatics specialist at Universitätsklinikum Leipzig. I write software for my radiotherapy department. It is designed to save time in daily work, and I publish much of it as open source.</p>
+        <p class="fields" data-i18n="hero.fields">ARIA and SQL · ESAPI and RayStation scripting · DICOM · HL7 and FHIR</p>
+        <div class="actions">
+          <a class="btn" href="#projects"><span data-i18n="hero.cta">See the projects</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="plain" href="https://github.com/Kiragroh" rel="noopener">GitHub</a>
+          <a class="plain" href="https://www.linkedin.com/in/maximilian-grohmann-b70588b1" rel="noopener">LinkedIn</a>
+          <a class="plain" href="https://orcid.org/0000-0002-6909-811X" rel="noopener">ORCID</a>
+        </div>
+        <p class="facts"><span><b data-count="repos">53</b> <span data-i18n="facts.repos">public repositories</span></span><span><b data-count="works">31</b> <span data-i18n="facts.works">publications on ORCID</span></span><span><span data-i18n="facts.updated">updated</span> <time data-count="updated">2026-12-07</time></span></p>
+      </div>
+      <div class="portrait">
+        <img src="assets/portrait-grohmann.webp" width="900" height="900" alt="Portrait of Maximilian Grohmann" data-i18n-alt="hero.alt">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="projects.title">Projects</h2>
+        <p class="intro" data-i18n="projects.intro">The repositories pinned on my GitHub profile.</p>
+      </div>
+      <div class="body">
+        <ol class="pins" id="pinList">
+<!-- pinned-repos:start -->
+<li class="pin"><h3><a href="https://github.com/Kiragroh/QuickLook-DicomRT" rel="noopener">Quick<wbr>Look-<wbr>Dicom<wbr>RT<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3><div class="meta"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>4</span></div><p>Fast Windows QuickLook preview for DICOM images and radiotherapy: MPR, RT structures, dose, MLC, DVH, 3D, registration and full tag search.</p></li>
+<li class="pin"><h3><a href="https://github.com/Kiragroh/STOPSTORM-VOI-Mapper" rel="noopener">STOPSTORM-<wbr>VOI-<wbr>Mapper<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3><div class="meta"><span>Python</span></div><p>Local LLM-assisted radiotherapy VOI name proposals with duplicate guards and human review. Research use; no clinical data.</p></li>
+<li class="pin"><h3><a href="https://github.com/Kiragroh/offline-backup-guard" rel="noopener">offline-<wbr>backup-<wbr>guard<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3><div class="meta"><span>PowerShell</span></div><p>Windows desktop and tray app for scheduled USB backups, offline disk protection, file versions and actionable health reports.</p></li>
+<li class="pin"><h3><a href="https://github.com/Kiragroh/PAM-BAM" rel="noopener">PAM-<wbr>BAM<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3><div class="meta"><span>Python</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>1</span></div><p>Read-only PAM and BAM aperture modulation: single and dual layer MLC, Python/RayStation and C#/ESAPI source.</p></li>
+<li class="pin"><h3><a href="https://github.com/Kiragroh/ARIA-API_CustomerRepo" rel="noopener">ARIA-<wbr>API_<wbr>Customer<wbr>Repo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3><div class="meta"><span>Python</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>7</span></div><p>ARIA FHIR API installation experience and guidance</p></li>
+<li class="pin"><h3><a href="https://github.com/Kiragroh/ESAPI-Workshops" rel="noopener">ESAPI-<wbr>Workshops<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3><div class="meta"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>3</span></div><p>ESAPI (Varian Eclipse Scripting API) workshop scripts: Leipzig Workshop 2026 package, extra helpers, legacy examples, and community contributions</p></li>
+<!-- pinned-repos:end -->
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="talks">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="talks.title">Talks and workshops</h2>
+        <p class="intro" data-i18n="talks.intro">Material from events, with the scripts that were shown.</p>
+      </div>
+      <div class="body">
+        <ul class="rows">
+          <li>
+            <span class="when" data-i18n="talks.leipzig.when">1–2 Dec 2026</span>
+            <div>
+              <h3 data-i18n="talks.leipzig.title">Eclipse Scripting Workshop, Leipzig</h3>
+              <p data-i18n="talks.leipzig.text">Two days on the Eclipse Scripting API in clinical practice. Day 1 went from the first script to the clinical tool, day 2 covered workflows beyond Eclipse.</p>
+              <p class="links">
+                <a href="https://github.com/Kiragroh/ESAPI-Workshops" rel="noopener" data-i18n="talks.leipzig.repo">Workshop scripts on GitHub</a>
+                <a href="esapi/" data-i18n="talks.leipzig.links">ESAPI link collection</a>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalogue" id="catalogue" aria-labelledby="catTitle">
+    <div class="wrap">
+      <div class="cat-head">
+        <div>
+          <h2 id="catTitle" data-i18n="cat.title">All repositories</h2>
+          <p><span data-i18n="cat.intro.a">All</span> <b data-count="repos">53</b> <span data-i18n="cat.intro.b">public repositories, grouped by programming language. Archived ones come last.</span></p>
+          <p class="key"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M3 34C2 22 2 12 3 8c1-4 4-5 10-5 25-1 55-2 78 0 5 0 6 3 6 8 1 12 1 26 0 38 0 5-2 7-8 7-25 2-56 2-80 0-5 0-6-3-6-8-1-9-1-18 0-26"/></svg><span data-i18n="cat.key">circled: featured above</span></p>
+        </div>
+        <div class="filter" id="catFilter" hidden>
+          <label for="catSearch" data-i18n="cat.filter">Search by name, language or description</label>
+          <input id="catSearch" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. DICOM" data-i18n-placeholder="cat.placeholder">
+          <output id="catCount" for="catSearch" aria-live="polite"></output>
+        </div>
+      </div>
+      <div class="cells" id="catCells">
+<!-- catalog:start -->
+<div class="hall hall-csharp" role="heading" aria-level="3"><b>C#</b><span>13</span></div><a class="cell" href="https://github.com/Kiragroh/ESAPI_Showcase_ComplexScripts" rel="noopener" data-name="esapi_showcase_complexscripts c# screenshots of my often used complex esapi-gui-scripts. these screenshots should inspire you for your own projects."><span class="name">ESAPI_<wbr>Showcase_<wbr>Complex<wbr>Scripts</span><span class="desc">Screenshots of my often used complex ESAPI-GUI-Scripts. These screenshots should inspire you for your own projects.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>10</span></span></a><a class="cell" href="https://github.com/Kiragroh/ClearPlan-OpenSource" rel="noopener" data-name="clearplan-opensource c# open-source framework for automated radiotherapy plan review with pqm evaluation, dvh visualization, and failure-mode logging."><span class="name">Clear<wbr>Plan-<wbr>Open<wbr>Source</span><span class="desc">Open-source framework for automated radiotherapy plan review with PQM evaluation, DVH visualization, and failure-mode logging.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>9</span></span></a><a class="cell" href="https://github.com/Kiragroh/Akki_Custom-Varian-Importer" rel="noopener" data-name="akki_custom-varian-importer c# import dicom files from many patients at once without even opening eclipse."><span class="name">Akki_<wbr>Custom-<wbr>Varian-<wbr>Importer</span><span class="desc">Import Dicom files from many patients at once without even opening Eclipse.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>8</span></span></a><a class="cell" href="https://github.com/Kiragroh/ESAPI_LatticeHelper" rel="noopener" data-name="esapi_latticehelper c# automatic 3d hot/cold lattice helper structures for eclipse esapi with prv-aware placement and structure-limit fallback."><span class="name">ESAPI_<wbr>Lattice<wbr>Helper</span><span class="desc">Automatic 3D hot/cold LATTICE helper structures for Eclipse ESAPI with PRV-aware placement and structure-limit fallback.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>5</span></span></a><a class="cell pinned" href="https://github.com/Kiragroh/QuickLook-DicomRT" rel="noopener" data-name="quicklook-dicomrt c# fast windows quicklook preview for dicom images and radiotherapy: mpr, rt structures, dose, mlc, dvh, 3d, registration and full tag search."><span class="name">Quick<wbr>Look-<wbr>Dicom<wbr>RT</span><span class="desc">Fast Windows QuickLook preview for DICOM images and radiotherapy: MPR, RT structures, dose, MLC, DVH, 3D, registration and full tag search.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>4</span><span class="sr" data-i18n="pinned">pinned</span></span><svg class="ring" style="--turn:-0.9deg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M3 34C2 22 2 12 3 8c1-4 4-5 10-5 25-1 55-2 78 0 5 0 6 3 6 8 1 12 1 26 0 38 0 5-2 7-8 7-25 2-56 2-80 0-5 0-6-3-6-8-1-9-1-18 0-26"/></svg></a><a class="cell" href="https://github.com/Kiragroh/ESAPI_DICOMrt-Mining" rel="noopener" data-name="esapi_dicomrt-mining c# excel-driven dicom-rt bulk export from varian aria via esapi and dcmtk."><span class="name">ESAPI_<wbr>DICOMrt-<wbr>Mining</span><span class="desc">Excel-driven DICOM-RT bulk export from Varian ARIA via ESAPI and DCMTK.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>3</span></span></a><a class="cell pinned" href="https://github.com/Kiragroh/ESAPI-Workshops" rel="noopener" data-name="esapi-workshops c# esapi (varian eclipse scripting api) workshop scripts: leipzig workshop 2026 package, extra helpers, legacy examples, and community contributions"><span class="name">ESAPI-<wbr>Workshops</span><span class="desc">ESAPI (Varian Eclipse Scripting API) workshop scripts: Leipzig Workshop 2026 package, extra helpers, legacy examples, and community contributions</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>3</span><span class="sr" data-i18n="pinned">pinned</span></span><svg class="ring" style="--turn:0.7deg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M10 4C35 2 65 2 90 3c5 0 7 3 7 8 1 12 1 25 0 37 0 5-2 8-8 8-26 2-55 2-79 0-5 0-7-3-7-8-1-12-1-25 0-37 0-5 2-8 8-8 6-1 12-1 18-1"/></svg></a><a class="cell" href="https://github.com/Kiragroh/ESAPI-Runner-Hub" rel="noopener" data-name="esapi-runner-hub c# portable vendor-free windows launcher with fast esapi patient search and isolated runner processes"><span class="name">ESAPI-<wbr>Runner-<wbr>Hub</span><span class="desc">Portable vendor-free Windows launcher with fast ESAPI patient search and isolated runner processes</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>2</span></span></a><a class="cell" href="https://github.com/Kiragroh/PDF-to-CSV_GUI-Converter" rel="noopener" data-name="pdf-to-csv_gui-converter c# convert many pdf files to csv for data mining purposes. tables remain readable."><span class="name">PDF-<wbr>to-<wbr>CSV_<wbr>GUI-<wbr>Converter</span><span class="desc">Convert many PDF files to CSV for data mining purposes. Tables remain readable.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>2</span></span></a><a class="cell" href="https://github.com/Kiragroh/ESAPI_ThreeViews" rel="noopener" data-name="esapi_threeviews c# eclipse esapi single-file plug-in: axial, coronal and sagittal views with isodose lines or colorwash, structure contours and a 3d render of ptv and organ structures, saved as png."><span class="name">ESAPI_<wbr>Three<wbr>Views</span><span class="desc">Eclipse ESAPI single-file plug-in: axial, coronal and sagittal views with isodose lines or colorwash, structure contours and a 3D render of PTV and organ structures, saved as PNG.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>1</span></span></a><a class="cell" href="https://github.com/Kiragroh/codex-resource-desk" rel="noopener" data-name="codex-resource-desk c# portable windows resource monitor and guarded local mcp controls for codex. independent, native, no telemetry."><span class="name">codex-<wbr>resource-<wbr>desk</span><span class="desc">Portable Windows resource monitor and guarded local MCP controls for Codex. Independent, native, no telemetry.</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/ESAPI_ClassLibraryAddons" rel="noopener" data-name="esapi_classlibraryaddons c# dependency_the produced esapiadoons-v15.dll is a needed dependency for some of my projects."><span class="name">ESAPI_<wbr>Class<wbr>Library<wbr>Addons</span><span class="desc">Dependency_The produced EsapiAdoons-v15.dll is a needed dependency for some of my projects.</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/Transform_RTSTRUCTwithREG" rel="noopener" data-name="transform_rtstructwithreg c# "><span class="name">Transform_<wbr>RTSTRUCTwith<wbr>REG</span><span class="foot"></span></a>
+<div class="hall hall-python" role="heading" aria-level="3"><b>Python</b><span>23</span></div><a class="cell" href="https://github.com/Kiragroh/DICOM-RT-Station" rel="noopener" data-name="dicom-rt-station python a comprehensive dicom rt (radiation therapy) plan management application with graphical user interface. this software enables receiving, organizing, and selectively forwarding dicom rt plans to various dicom nodes with automated rule-based forwarding capabilities."><span class="name">DICOM-<wbr>RT-<wbr>Station</span><span class="desc">A comprehensive DICOM RT (Radiation Therapy) plan management application with graphical user interface. This software enables receiving, organizing, and selectively forwarding DICOM RT plans to various DICOM nodes with automated rule-based forwarding capabilities.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>9</span></span></a><a class="cell pinned" href="https://github.com/Kiragroh/ARIA-API_CustomerRepo" rel="noopener" data-name="aria-api_customerrepo python aria fhir api installation experience and guidance"><span class="name">ARIA-<wbr>API_<wbr>Customer<wbr>Repo</span><span class="desc">ARIA FHIR API installation experience and guidance</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>7</span><span class="sr" data-i18n="pinned">pinned</span></span><svg class="ring" style="--turn:-0.5deg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M97 30C98 22 98 14 97 10c-1-5-3-7-9-7C62 2 36 2 11 3 6 3 3 5 3 10c-1 12-1 26 0 38 0 5 3 8 8 8 26 2 54 2 78 0 5 0 7-3 8-8 1-9 1-18 0-27"/></svg></a><a class="cell" href="https://github.com/Kiragroh/Python_DICOM-RT-MetricExtractor" rel="noopener" data-name="python_dicom-rt-metricextractor python process dicom-rt files with a simple gui to get specified metrics and a nice dvh plot"><span class="name">Python_<wbr>DICOM-<wbr>RT-<wbr>Metric<wbr>Extractor</span><span class="desc">Process DICOM-RT files with a simple GUI to get specified metrics and a nice DVH plot</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>7</span></span></a><a class="cell" href="https://github.com/Kiragroh/Split-MultiFrame-DICOM" rel="noopener" data-name="split-multiframe-dicom python split enhanced multi-frame dicom files into single-frame dicoms. simple python script for varian eclipse tps (≤v18) users. no java/dcm4che required."><span class="name">Split-<wbr>Multi<wbr>Frame-<wbr>DICOM</span><span class="desc">Split Enhanced Multi-Frame DICOM files into single-frame DICOMs. Simple Python script for Varian Eclipse TPS (≤v18) users. No Java/dcm4che required.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>7</span></span></a><a class="cell" href="https://github.com/Kiragroh/Python_EclipseDVH-Export-Combiner" rel="noopener" data-name="python_eclipsedvh-export-combiner python convert a bunch of eclipse dvh-files to one csv for further evaluation"><span class="name">Python_<wbr>Eclipse<wbr>DVH-<wbr>Export-<wbr>Combiner</span><span class="desc">Convert a bunch of Eclipse DVH-Files to one CSV for further evaluation</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>5</span></span></a><a class="cell" href="https://github.com/Kiragroh/STARDUST_RT-SAM2" rel="noopener" data-name="stardust_rt-sam2 python stardust_rt-sam2: ai-powered tumor segmentation &amp; tps data extraction for radiotherapy."><span class="name">STARDUST_<wbr>RT-<wbr>SAM2</span><span class="desc">STARDUST_RT-SAM2: AI-powered tumor segmentation &amp; TPS data extraction for radiotherapy.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>5</span></span></a><a class="cell" href="https://github.com/Kiragroh/brainlab-srs-analytics" rel="noopener" data-name="brainlab-srs-analytics python python scripts to extract brainlab elements srs analytics from dicom/pdf exports to excel."><span class="name">brainlab-<wbr>srs-<wbr>analytics</span><span class="desc">Python scripts to extract Brainlab Elements SRS analytics from DICOM/PDF exports to Excel.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>2</span></span></a><a class="cell" href="https://github.com/Kiragroh/dicom-srs-analyzer" rel="noopener" data-name="dicom-srs-analyzer python automated srs quality metrics pipeline with 6d shift analysis and dicom export"><span class="name">dicom-<wbr>srs-<wbr>analyzer</span><span class="desc">Automated SRS quality metrics pipeline with 6D shift analysis and DICOM export</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>2</span></span></a><a class="cell" href="https://github.com/Kiragroh/RTScope_DicomRT-PlanViewer" rel="noopener" data-name="rtscope_dicomrt-planviewer python fast rt dicom plan viewer and research qa workbench with 2d/3d dose visualization, dvh constraint evaluation, target metrics, mlc/bev review, and offline constraint tables."><span class="name">RTScope_<wbr>Dicom<wbr>RT-<wbr>Plan<wbr>Viewer</span><span class="desc">Fast RT DICOM plan viewer and research QA workbench with 2D/3D dose visualization, DVH constraint evaluation, target metrics, MLC/BEV review, and offline constraint tables.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>2</span></span></a><a class="cell pinned" href="https://github.com/Kiragroh/PAM-BAM" rel="noopener" data-name="pam-bam python read-only pam and bam aperture modulation: single and dual layer mlc, python/raystation and c#/esapi source."><span class="name">PAM-<wbr>BAM</span><span class="desc">Read-only PAM and BAM aperture modulation: single and dual layer MLC, Python/RayStation and C#/ESAPI source.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>1</span><span class="sr" data-i18n="pinned">pinned</span></span><svg class="ring" style="--turn:-0.9deg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M3 34C2 22 2 12 3 8c1-4 4-5 10-5 25-1 55-2 78 0 5 0 6 3 6 8 1 12 1 26 0 38 0 5-2 7-8 7-25 2-56 2-80 0-5 0-6-3-6-8-1-9-1-18 0-26"/></svg></a><a class="cell" href="https://github.com/Kiragroh/Python_WinstonLutzAnalyzer" rel="noopener" data-name="python_winstonlutzanalyzer python gui for pylinac wlt for isocenter-single-target and off-isocenter-multi-target "><span class="name">Python_<wbr>Winston<wbr>Lutz<wbr>Analyzer</span><span class="desc">GUI for pyLinac WLT for Isocenter-Single-Target and Off-Isocenter-Multi-Target </span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>1</span></span></a><a class="cell" href="https://github.com/Kiragroh/ARIA18-Throughput-Collector" rel="noopener" data-name="aria18-throughput-collector python portable aria 18+ ssrs collector for radiotherapy throughput and clinic comparison"><span class="name">ARIA18-<wbr>Throughput-<wbr>Collector</span><span class="desc">Portable ARIA 18+ SSRS collector for radiotherapy throughput and clinic comparison</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/DenoiseAI" rel="noopener" data-name="denoiseai python local edge-preserving denoising for ai-generated diagrams, posters and ui mockups without redrawing text."><span class="name">Denoise<wbr>AI</span><span class="desc">Local edge-preserving denoising for AI-generated diagrams, posters and UI mockups without redrawing text.</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/dose-atlas" rel="noopener" data-name="dose-atlas python geometry-based cranial srs dose surrogate: original research weights, interactive gui and patient-held-out dca / elements 4.5 comparisons. research only."><span class="name">dose-<wbr>atlas</span><span class="desc">Geometry-based cranial SRS dose surrogate: original research weights, interactive GUI and patient-held-out DCA / Elements 4.5 comparisons. Research only.</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/Eclipse_ClinicalGoals_ExcelToXML" rel="noopener" data-name="eclipse_clinicalgoals_exceltoxml python excel-first templates and excel→xml converter for varian eclipse clinical goals (doseobjectives). contains release bundle with converter and root readme."><span class="name">Eclipse_<wbr>Clinical<wbr>Goals_<wbr>Excel<wbr>To<wbr>XML</span><span class="desc">Excel-first templates and Excel→XML converter for Varian Eclipse Clinical Goals (DoseObjectives). Contains Release bundle with converter and root README.</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/GPUqueue" rel="noopener" data-name="gpuqueue python windows-first reference implementation for coordinating local ollama requests and managed cuda jobs on a shared gpu."><span class="name">GPUqueue</span><span class="desc">Windows-first reference implementation for coordinating local Ollama requests and managed CUDA jobs on a shared GPU.</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/iplan-to-dicom" rel="noopener" data-name="iplan-to-dicom python local iplan/xbrain to dicom-rt archival prototype: single plans, zip input, resumable batch and portable windows gui"><span class="name">iplan-<wbr>to-<wbr>dicom</span><span class="desc">Local iPlan/XBrain to DICOM-RT archival prototype: single plans, ZIP input, resumable batch and portable Windows GUI</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/mr-distortion-phantom" rel="noopener" data-name="mr-distortion-phantom python independent ct-referenced mri distortion phantom analysis with reproducible measurements, figures and research supplements"><span class="name">mr-<wbr>distortion-<wbr>phantom</span><span class="desc">Independent CT-referenced MRI distortion phantom analysis with reproducible measurements, figures and research supplements</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/srs-dvh" rel="noopener" data-name="srs-dvh python 3d dvh builder for high-definition, hdss-like structures: volume-weighted integration, small-target srs tests and reproducible sampling examples."><span class="name">srs-<wbr>dvh</span><span class="desc">3D DVH builder for high-definition, HDSS-like structures: volume-weighted integration, small-target SRS tests and reproducible sampling examples.</span><span class="foot"></span></a><a class="cell pinned" href="https://github.com/Kiragroh/STOPSTORM-VOI-Mapper" rel="noopener" data-name="stopstorm-voi-mapper python local llm-assisted radiotherapy voi name proposals with duplicate guards and human review. research use; no clinical data."><span class="name">STOPSTORM-<wbr>VOI-<wbr>Mapper</span><span class="desc">Local LLM-assisted radiotherapy VOI name proposals with duplicate guards and human review. Research use; no clinical data.</span><span class="foot"><span class="sr" data-i18n="pinned">pinned</span></span><svg class="ring" style="--turn:0.7deg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M10 4C35 2 65 2 90 3c5 0 7 3 7 8 1 12 1 25 0 37 0 5-2 8-8 8-26 2-55 2-79 0-5 0-7-3-7-8-1-12-1-25 0-37 0-5 2-8 8-8 6-1 12-1 18-1"/></svg></a><a class="cell" href="https://github.com/Kiragroh/stream-player" rel="noopener" data-name="stream-player python native portable windows video player with google cast. mp4, mkv, avi and more."><span class="name">stream-<wbr>player</span><span class="desc">Native portable Windows video player with Google Cast. MP4, MKV, AVI and more.</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/visionrt-6d-extraction" rel="noopener" data-name="visionrt-6d-extraction python minimal research example for extracting identity-free 6d time series from synthetic visionrt/alignrt artx archives"><span class="name">visionrt-<wbr>6d-<wbr>extraction</span><span class="desc">Minimal research example for extracting identity-free 6D time series from synthetic VisionRT/AlignRT ARTX archives</span><span class="foot"></span></a><a class="cell" href="https://github.com/Kiragroh/voxloomMG" rel="noopener" data-name="voxloommg python voxloom — portable offline transcription with german/english ui, local speaker detection and word export"><span class="name">voxloom<wbr>MG</span><span class="desc">VoxLoom — portable offline transcription with German/English UI, local speaker detection and Word export</span><span class="foot"></span></a>
+<div class="hall hall-other" role="heading" aria-level="3"><b data-i18n="hall.other">Other</b><span>8</span></div><a class="cell" href="https://github.com/Kiragroh/Kira_DICOM-RT-Anonymizer-MG" rel="noopener" data-name="kira_dicom-rt-anonymizer-mg code anonymize dicom-rt files with ease. uids are also anonymized but without losing rt connections."><span class="name">Kira_<wbr>DICOM-<wbr>RT-<wbr>Anonymizer-<wbr>MG</span><span class="desc">Anonymize DICOM-RT files with ease. UIDs are also anonymized but without losing RT connections.</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>8</span></span></a><a class="cell" href="https://github.com/Kiragroh/Python_WLT-Demo" rel="noopener" data-name="python_wlt-demo code executable_winstonlutztest-demoapplication"><span class="name">Python_<wbr>WLT-<wbr>Demo</span><span class="desc">Executable_WinstonLutzTest-DemoApplication</span><span class="foot"><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>5</span></span></a><a class="cell" href="https://github.com/Kiragroh/RT-ILS" rel="noopener" data-name="rt-ils typescript incident learning system for radiotherapy"><span class="name">RT-<wbr>ILS</span><span class="desc">Incident Learning System for Radiotherapy</span><span class="foot"><span>TypeScript</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>2</span></span></a><a class="cell" href="https://github.com/Kiragroh/Kiragroh.github.io" rel="noopener" data-name="kiragroh.github.io html personal landing page for maximilian grohmann"><span class="name">Kiragroh.github.io</span><span class="desc">Personal landing page for Maximilian Grohmann</span><span class="foot"><span>HTML</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>1</span></span></a><a class="cell" href="https://github.com/Kiragroh/DVH-Builder" rel="noopener" data-name="dvh-builder html dvh builder ist eine webanwendung zur berechnung und visualisierung von dosis-volumen-histogrammen (dvh) aus dicom-rt-daten"><span class="name">DVH-<wbr>Builder</span><span class="desc">DVH Builder ist eine Webanwendung zur Berechnung und Visualisierung von Dosis-Volumen-Histogrammen (DVH) aus DICOM-RT-Daten</span><span class="foot"><span>HTML</span></span></a><a class="cell" href="https://github.com/Kiragroh/mtpmount-autodrive" rel="noopener" data-name="mtpmount-autodrive c++ automatic windows drive letters for mtp devices: reconnect, preferred-letter fallback and offline installation. based on mtpmount."><span class="name">mtpmount-<wbr>autodrive</span><span class="desc">Automatic Windows drive letters for MTP devices: reconnect, preferred-letter fallback and offline installation. Based on MTPMount.</span><span class="foot"><span>C++</span></span></a><a class="cell pinned" href="https://github.com/Kiragroh/offline-backup-guard" rel="noopener" data-name="offline-backup-guard powershell windows desktop and tray app for scheduled usb backups, offline disk protection, file versions and actionable health reports."><span class="name">offline-<wbr>backup-<wbr>guard</span><span class="desc">Windows desktop and tray app for scheduled USB backups, offline disk protection, file versions and actionable health reports.</span><span class="foot"><span>PowerShell</span><span class="sr" data-i18n="pinned">pinned</span></span><svg class="ring" style="--turn:-0.5deg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M97 30C98 22 98 14 97 10c-1-5-3-7-9-7C62 2 36 2 11 3 6 3 3 5 3 10c-1 12-1 26 0 38 0 5 3 8 8 8 26 2 54 2 78 0 5 0 7-3 8-8 1-9 1-18 0-27"/></svg></a><a class="cell" href="https://github.com/Kiragroh/RT-Case-Curator" rel="noopener" data-name="rt-case-curator code offline desktop gui for connected dicom-rt research datasets, structure volumes, registration inventory and de-identification evidence. synthetic examples only."><span class="name">RT-<wbr>Case-<wbr>Curator</span><span class="desc">Offline desktop GUI for connected DICOM-RT research datasets, structure volumes, registration inventory and de-identification evidence. Synthetic examples only.</span><span class="foot"></span></a>
+<div class="hall hall-archived" role="heading" aria-level="3"><b data-i18n="hall.archived">Archived</b><span>9</span></div><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_Beam-Namer" rel="noopener" data-name="esapi_beam-namer c# binaryplugin_simply change your beam/field ids with the nomenclature of your choice."><span class="name">ESAPI_<wbr>Beam-<wbr>Namer</span><span class="desc">BinaryPlugin_Simply change your Beam/Field IDs with the nomenclature of your choice.</span><span class="foot"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>8</span></span></a><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_DataMiner_PortalDosimetry" rel="noopener" data-name="esapi_dataminer_portaldosimetry c# standalone-console-app_mine all analysed portaldosimetry fields and make custom evaluations too"><span class="name">ESAPI_<wbr>Data<wbr>Miner_<wbr>Portal<wbr>Dosimetry</span><span class="desc">Standalone-Console-App_Mine all analysed PortalDosimetry Fields and make custom evaluations too</span><span class="foot"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>6</span></span></a><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_SRS-MultiMets-localMetrics" rel="noopener" data-name="esapi_srs-multimets-localmetrics c# simplified version of a esapi script to calculate local plan quality metrics for srs cases with multiple lesions"><span class="name">ESAPI_<wbr>SRS-<wbr>Multi<wbr>Mets-<wbr>local<wbr>Metrics</span><span class="desc">Simplified version of a ESAPI script to calculate local plan quality metrics for SRS cases with multiple lesions</span><span class="foot"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>5</span></span></a><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_SimpleGUI_ContourUnions" rel="noopener" data-name="esapi_simplegui_contourunions c# gui-app_esapi-script to generate unions of target structures with simple wpf-gui"><span class="name">ESAPI_<wbr>Simple<wbr>GUI_<wbr>Contour<wbr>Unions</span><span class="desc">GUI-App_ESAPI-Script to generate Unions of Target structures with simple WPF-GUI</span><span class="foot"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>4</span></span></a><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_MoveStructures" rel="noopener" data-name="esapi_movestructures c# copy&amp;move a structure with simple user-input-method"><span class="name">ESAPI_<wbr>Move<wbr>Structures</span><span class="desc">Copy&amp;Move a structure with simple User-Input-Method</span><span class="foot"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>3</span></span></a><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_Contour-AsymmetricMargins" rel="noopener" data-name="esapi_contour-asymmetricmargins c# binaryplugin_autocontour specifc structures with asymmetric or symmetric margins"><span class="name">ESAPI_<wbr>Contour-<wbr>Asymmetric<wbr>Margins</span><span class="desc">BinaryPlugin_AutoContour specifc structures with asymmetric or symmetric margins</span><span class="foot"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>1</span></span></a><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_ContourDoseHoles" rel="noopener" data-name="esapi_contourdoseholes c# binaryplugin_simply contour doseholes in calculated plans and plansums"><span class="name">ESAPI_<wbr>Contour<wbr>Dose<wbr>Holes</span><span class="desc">BinaryPlugin_Simply contour DoseHoles in calculated plans and planSums</span><span class="foot"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>1</span></span></a><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_SingleFilePlugins" rel="noopener" data-name="esapi_singlefileplugins c# little selection of ready-to-go singlefileplugins for eclipse that you have to try."><span class="name">ESAPI_<wbr>Single<wbr>File<wbr>Plugins</span><span class="desc">Little selection of ready-to-go SingleFilePlugins for Eclipse that you have to try.</span><span class="foot"><span>C#</span><span class="stars"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="sr" data-i18n="stars">Stars: </span>1</span></span></a><a class="cell archived" href="https://github.com/Kiragroh/ESAPI_CreateLowerHuThreshold-Structure" rel="noopener" data-name="esapi_createlowerhuthreshold-structure c# create a structure with lowerhuthreshold"><span class="name">ESAPI_<wbr>Create<wbr>Lower<wbr>Hu<wbr>Threshold-<wbr>Structure</span><span class="desc">Create a structure with LowerHUThreshold</span><span class="foot"><span>C#</span></span></a>
+<!-- catalog:end -->
+      </div>
+      <p class="none" id="catNone" hidden data-i18n="cat.none">No match. Try a shorter word.</p>
+      <div class="cat-foot">
+        <span data-i18n="cat.archived">Archived ESAPI repositories now live in the Legacy folder of ESAPI-Workshops.</span>
+        <a href="esapi/" data-i18n="cat.toolbox">ESAPI link collection: tools, documentation and community</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publications">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="pubs.title">Recent publications</h2>
+        <p class="intro" data-i18n="pubs.intro">Taken from ORCID and updated automatically.</p>
+      </div>
+      <div class="body">
+        <ol class="rows pubs" id="pubList">
+<!-- publications:start -->
+<li><span class="when">2026</span><div><h3><a href="https://doi.org/10.1016/j.tipsro.2026.100453" rel="noopener">“They’ll do the right thing”: Patient perceptions of safety and patient-centered care in radiation oncology – a qualitative interview study</a></h3><p>Technical Innovations &amp; Patient Support in Radiation Oncology · <time datetime="2026-11">2026-11</time></p></div></li>
+<li><span class="when">2026</span><div><h3><a href="https://doi.org/10.3389/fonc.2026.1962214" rel="noopener">Sex- and gender-related aspects of patient safety in radiation oncology: a scoping review</a></h3><p>Frontiers in Oncology · <time datetime="2026-10-27">2026-10-27</time></p></div></li>
+<li><span class="when">2026</span><div><h3><a href="https://doi.org/10.1007/s00066-026-02565-6" rel="noopener">Effects of intrafractional motion on targeting accuracy in frameless single-isocenter multi-target stereotactic radiosurgery</a></h3><p>Strahlentherapie und Onkologie · <time datetime="2026-07-03">2026-07-03</time></p></div></li>
+<li><span class="when">2026</span><div><h3><a href="https://doi.org/10.1093/ehjcr/ytag414" rel="noopener">Electrical storm treated with radiation therapy in a patient with ischaemic cardiomyopathy and left ventricular thrombus: a case report</a></h3><p>European Heart Journal - Case Reports · <time datetime="2026-06-01">2026-06-01</time></p></div></li>
+<li><span class="when">2026</span><div><h3><a href="https://doi.org/10.1007/s00066-025-02402-2" rel="noopener">Balancing barriers: Family, career, and gender equality in radiation oncology and radiation research—An interdisciplinary prospective survey among the young workforce</a></h3><p>Strahlentherapie und Onkologie · <time datetime="2026-06">2026-06</time></p></div></li>
+<li><span class="when">2026</span><div><h3><a href="https://doi.org/10.1016/j.radonc.2026.111375" rel="noopener">Tumor control probability modeling of pulmonary metastases in oligometastatic head and neck squamous cell carcinoma treated with stereotactic body radiation therapy</a></h3><p>Radiotherapy and Oncology · <time datetime="2026-01-08">2026-01-08</time></p></div></li>
+<!-- publications:end -->
+        </ol>
+        <p class="more"><a href="https://orcid.org/0000-0002-6909-811X" rel="noopener"><span data-i18n="pubs.all.a">All</span> <b data-count="works">31</b> <span data-i18n="pubs.all.b">publications on ORCID</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="work.title">What I work on</h2>
+      </div>
+      <div class="body">
+        <p class="quote" data-i18n="work.quote">Much of my work is connecting systems that were not built to work together.</p>
+        <dl class="work">
+          <div><dt data-i18n="work.rt.t">Radiotherapy automation</dt><dd data-i18n="work.rt.d">Tools for treatment planning, plan review, dose metrics and SRS analysis, written for Eclipse (ESAPI) and RayStation.</dd></div>
+          <div><dt data-i18n="work.dcm.t">DICOM and imaging</dt><dd data-i18n="work.dcm.d">Processing of DICOM-RT data: structure sets, dose grids, image geometry, export and import.</dd></div>
+          <div><dt data-i18n="work.aria.t">ARIA database work</dt><dd data-i18n="work.aria.d">SQL queries and reports on ARIA data that answer operational questions in the department.</dd></div>
+          <div><dt data-i18n="work.api.t">Interfaces and web services</dt><dd data-i18n="work.api.d">Connections between departmental and hospital-wide systems with HL7, FHIR and web services.</dd></div>
+          <div><dt data-i18n="work.net.t">Hospital networks</dt><dd data-i18n="work.net.d">Troubleshooting at protocol level: open ports, routing, firewall rules, DICOM and SMB.</dd></div>
+          <div><dt data-i18n="work.ai.t">AI and coding assistants</dt><dd data-i18n="work.ai.d">Use of AI models and coding assistants, with attention to validation, privacy, reproducibility and patient safety.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cv">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="cv.title">Short CV</h2>
+        <p class="intro" data-i18n="cv.intro">Almost a decade in clinical medical physics, now in department IT.</p>
+      </div>
+      <div class="body">
+        <ul class="rows">
+          <li>
+            <span class="when" data-i18n="cv.now.when">Now</span>
+            <div>
+              <h3 data-i18n="cv.now.title">Medical Informatics Specialist, Universitätsklinikum Leipzig</h3>
+              <p data-i18n="cv.now.text">Department IT and digitalization in radiotherapy: system interfaces, ARIA and SQL, HL7 and FHIR, network coordination, automation and AI tools.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when" data-i18n="cv.before.when">Before</span>
+            <div>
+              <h3 data-i18n="cv.before.title">Medical Physicist, University Medical Center Hamburg-Eppendorf</h3>
+              <p data-i18n="cv.before.text">Clinical medical physics in radiotherapy, with a focus on patient safety, treatment planning scripts and technical workflow improvement.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when" data-i18n="cv.edu.when">Education</span>
+            <div>
+              <h3 data-i18n="cv.edu.title">M.Sc. Medical Physics, Martin Luther University Halle-Wittenberg</h3>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="contact.title">Contact</h2>
+      </div>
+      <div class="body">
+        <ul class="contact">
+          <li><a href="https://github.com/Kiragroh" rel="noopener"><b>GitHub</b><span data-i18n="contact.github">Code, issues and questions about a tool</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/maximilian-grohmann-b70588b1" rel="noopener"><b>LinkedIn</b><span data-i18n="contact.linkedin">Professional profile and messages</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://orcid.org/0000-0002-6909-811X" rel="noopener"><b>ORCID</b><span data-i18n="contact.orcid">Full publication record</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-bar">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Maximilian Grohmann. <span data-i18n="foot.note">Personal page, not an official site of Universitätsklinikum Leipzig.</span></span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/Kiragroh/Kiragroh.github.io" rel="noopener" data-i18n="foot.source">Source</a>
+      <a href="data/profile.json" data-i18n="foot.data">Profile data (JSON)</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script type="module">
+  import { renderRepos, renderCatalog, renderPublications } from './profile-view.mjs';
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const cells = document.getElementById('catCells');
+  const search = document.getElementById('catSearch');
+  const count = document.getElementById('catCount');
+  const none = document.getElementById('catNone');
+
+  function applyFilter() {
+    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const all = [...cells.querySelectorAll('.cell')];
+    let shown = 0;
+    for (const cell of all) {
+      const hit = words.every(word => cell.dataset.name.includes(word));
+      cell.hidden = !hit;
+      if (hit) shown++;
     }
-    hydrate();
-  </script>
+    for (const hall of cells.querySelectorAll('.hall')) {
+      let next = hall.nextElementSibling, any = false;
+      while (next && !next.classList.contains('hall')) { any ||= !next.hidden; next = next.nextElementSibling; }
+      hall.hidden = !any;
+    }
+    none.hidden = shown > 0;
+    cells.hidden = shown === 0;
+    count.textContent = words.length ? `${shown} / ${all.length}` : '';
+  }
+  document.getElementById('catFilter').hidden = false;
+  search.addEventListener('input', applyFilter);
+
+  // Each pen circle is drawn once, when its cell scrolls into view. Cells that were
+  // already drawn stay drawn when the catalogue is re-rendered from fresh data.
+  const drawn = new Set();
+  const animate = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = animate ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      drawn.add(entry.target.href);
+      entry.target.classList.add('drawn');
+      seen.unobserve(entry.target);
+      // Once drawn, drop the dash pattern so a resize cannot open a gap in the loop.
+      entry.target.addEventListener('transitionend', event => {
+        if (event.propertyName === 'stroke-dashoffset') entry.target.classList.add('done');
+      });
+    }
+  }, { threshold: 0.6 }) : null;
+  function armRings() {
+    if (!seen) return;
+    cells.classList.add('armed');
+    for (const cell of cells.querySelectorAll('.cell.pinned')) {
+      // Dash length in screen pixels: a little more than the loop is long.
+      cell.style.setProperty('--len', Math.ceil((cell.offsetWidth + cell.offsetHeight) * 2.3));
+      if (drawn.has(cell.href)) cell.classList.add('drawn', 'done');
+      else seen.observe(cell);
+    }
+  }
+  armRings();
+
+  // The markup above is a saved snapshot; refresh it when newer data is available.
+  async function refresh() {
+    try {
+      const response = await fetch('data/profile.json', { cache: 'no-store' });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!data.repositories?.length || !data.catalog?.length) return;
+      document.getElementById('pinList').innerHTML = renderRepos(data.repositories);
+      cells.innerHTML = renderCatalog(data.catalog, data.repositories.map(repo => repo.name));
+      if (data.publications?.length) document.getElementById('pubList').innerHTML = renderPublications(data.publications);
+      const counts = { repos: data.metrics?.publicRepositories, works: data.metrics?.orcidWorks, updated: data.generatedAt?.slice(0, 10) };
+      for (const node of document.querySelectorAll('[data-count]')) {
+        const value = counts[node.dataset.count];
+        if (value != null) node.textContent = value;
+      }
+      window.siteI18n?.apply();
+      armRings();
+      applyFilter();
+    } catch (error) { console.warn('Profile data refresh unavailable; showing the saved snapshot.', error); }
+  }
+  refresh();
+</script>
 </body>
 </html>

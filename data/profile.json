@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:23:31.926Z",
+  "generatedAt": "2026-12-07T09:45:32.595Z",
   "profile": {
     "name": "Maximilian Grohmann",
     "role": "Medical Informatics Specialist",
@@ -31,7 +31,8 @@
       "language": "C#",
       "stars": 4,
       "updated": "2026-11-27T07:47:44Z",
-      "topics": []
+      "topics": [],
+      "archived": false
     },
     {
       "name": "STOPSTORM-VOI-Mapper",
@@ -40,7 +41,8 @@
       "language": "Python",
       "stars": 0,
       "updated": "2026-10-12T10:01:11Z",
-      "topics": []
+      "topics": [],
+      "archived": false
     },
     {
       "name": "offline-backup-guard",
@@ -56,7 +58,8 @@
         "radiotherapy",
         "robocopy",
         "windows"
-      ]
+      ],
+      "archived": false
     },
     {
       "name": "PAM-BAM",
@@ -65,7 +68,8 @@
       "language": "Python",
       "stars": 1,
       "updated": "2026-10-30T09:29:21Z",
-      "topics": []
+      "topics": [],
+      "archived": false
     },
     {
       "name": "ARIA-API_CustomerRepo",
@@ -74,7 +78,8 @@
       "language": "Python",
       "stars": 7,
       "updated": "2026-08-18T08:06:03Z",
-      "topics": []
+      "topics": [],
+      "archived": false
     },
     {
       "name": "ESAPI-Workshops",
@@ -91,97 +96,626 @@
         "radiotherapy",
         "varian",
         "workshop"
-      ]
+      ],
+      "archived": false
     }
   ],
-  "scripts": [
+  "catalog": [
     {
-      "id": "aria",
-      "title": "ARIA · interfaces & data",
-      "repositories": [
-        {
-          "name": "ARIA18-Throughput-Collector",
-          "url": "https://github.com/Kiragroh/ARIA18-Throughput-Collector",
-          "description": "Portable ARIA 18+ SSRS collector for radiotherapy throughput and clinic comparison",
-          "language": "Python",
-          "stars": 0,
-          "updated": "2026-09-16T15:27:10Z",
-          "topics": [
-            "aria",
-            "healthcare-analytics",
-            "radiotherapy",
-            "sql-server",
-            "ssrs"
-          ]
-        },
-        {
-          "name": "ESAPI_DICOMrt-Mining",
-          "url": "https://github.com/Kiragroh/ESAPI_DICOMrt-Mining",
-          "description": "Excel-driven DICOM-RT bulk export from Varian ARIA via ESAPI and DCMTK.",
-          "language": "C#",
-          "stars": 3,
-          "updated": "2026-08-13T07:04:43Z",
-          "topics": []
-        }
-      ]
+      "name": "ESAPI-Workshops",
+      "url": "https://github.com/Kiragroh/ESAPI-Workshops",
+      "description": "ESAPI (Varian Eclipse Scripting API) workshop scripts: Leipzig Workshop 2026 package, extra helpers, legacy examples, and community contributions",
+      "language": "C#",
+      "stars": 3,
+      "updated": "2026-12-04T09:12:47Z",
+      "topics": [
+        "csharp",
+        "eclipse",
+        "esapi",
+        "medical-physics",
+        "radiotherapy",
+        "varian",
+        "workshop"
+      ],
+      "archived": false
     },
     {
-      "id": "esapi",
-      "title": "ESAPI · planning & quality",
-      "repositories": [
-        {
-          "name": "ESAPI-Runner-Hub",
-          "url": "https://github.com/Kiragroh/ESAPI-Runner-Hub",
-          "description": "Portable vendor-free Windows launcher with fast ESAPI patient search and isolated runner processes",
-          "language": "C#",
-          "stars": 2,
-          "updated": "2026-11-20T09:03:57Z",
-          "topics": []
-        },
-        {
-          "name": "ClearPlan-OpenSource",
-          "url": "https://github.com/Kiragroh/ClearPlan-OpenSource",
-          "description": "Open-source framework for automated radiotherapy plan review with PQM evaluation, DVH visualization, and failure-mode logging.",
-          "language": "C#",
-          "stars": 9,
-          "updated": "2026-11-25T14:16:21Z",
-          "topics": [
-            "clearplan",
-            "dvh",
-            "esapi",
-            "medical-physics",
-            "quality-assurance",
-            "radiation-therapy"
-          ]
-        },
-        {
-          "name": "ESAPI_Beam-Namer",
-          "url": "https://github.com/Kiragroh/ESAPI_Beam-Namer",
-          "description": "BinaryPlugin_Simply change your Beam/Field IDs with the nomenclature of your choice.",
-          "language": "C#",
-          "stars": 8,
-          "updated": "2026-12-04T08:52:42Z",
-          "topics": []
-        },
-        {
-          "name": "ESAPI_SingleFilePlugins",
-          "url": "https://github.com/Kiragroh/ESAPI_SingleFilePlugins",
-          "description": "Little selection of ready-to-go SingleFilePlugins for Eclipse that you have to try.",
-          "language": "C#",
-          "stars": 1,
-          "updated": "2026-12-04T08:52:38Z",
-          "topics": []
-        },
-        {
-          "name": "ESAPI_DataMiner_PortalDosimetry",
-          "url": "https://github.com/Kiragroh/ESAPI_DataMiner_PortalDosimetry",
-          "description": "Standalone-Console-App_Mine all analysed PortalDosimetry Fields and make custom evaluations too",
-          "language": "C#",
-          "stars": 6,
-          "updated": "2026-12-04T08:52:53Z",
-          "topics": []
-        }
-      ]
+      "name": "ESAPI_DataMiner_PortalDosimetry",
+      "url": "https://github.com/Kiragroh/ESAPI_DataMiner_PortalDosimetry",
+      "description": "Standalone-Console-App_Mine all analysed PortalDosimetry Fields and make custom evaluations too",
+      "language": "C#",
+      "stars": 6,
+      "updated": "2026-12-04T08:52:53Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "ESAPI_SRS-MultiMets-localMetrics",
+      "url": "https://github.com/Kiragroh/ESAPI_SRS-MultiMets-localMetrics",
+      "description": "Simplified version of a ESAPI script to calculate local plan quality metrics for SRS cases with multiple lesions",
+      "language": "C#",
+      "stars": 5,
+      "updated": "2026-12-04T08:53:44Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "ESAPI_SimpleGUI_ContourUnions",
+      "url": "https://github.com/Kiragroh/ESAPI_SimpleGUI_ContourUnions",
+      "description": "GUI-App_ESAPI-Script to generate Unions of Target structures with simple WPF-GUI",
+      "language": "C#",
+      "stars": 4,
+      "updated": "2026-12-04T08:52:46Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "ESAPI_Beam-Namer",
+      "url": "https://github.com/Kiragroh/ESAPI_Beam-Namer",
+      "description": "BinaryPlugin_Simply change your Beam/Field IDs with the nomenclature of your choice.",
+      "language": "C#",
+      "stars": 8,
+      "updated": "2026-12-04T08:52:42Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "ESAPI_SingleFilePlugins",
+      "url": "https://github.com/Kiragroh/ESAPI_SingleFilePlugins",
+      "description": "Little selection of ready-to-go SingleFilePlugins for Eclipse that you have to try.",
+      "language": "C#",
+      "stars": 1,
+      "updated": "2026-12-04T08:52:38Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "ESAPI_CreateLowerHuThreshold-Structure",
+      "url": "https://github.com/Kiragroh/ESAPI_CreateLowerHuThreshold-Structure",
+      "description": "Create a structure with LowerHUThreshold",
+      "language": "C#",
+      "stars": 0,
+      "updated": "2026-12-04T08:52:34Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "ESAPI_MoveStructures",
+      "url": "https://github.com/Kiragroh/ESAPI_MoveStructures",
+      "description": "Copy&Move a structure with simple User-Input-Method",
+      "language": "C#",
+      "stars": 3,
+      "updated": "2026-12-04T08:52:30Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "ESAPI_Contour-AsymmetricMargins",
+      "url": "https://github.com/Kiragroh/ESAPI_Contour-AsymmetricMargins",
+      "description": "BinaryPlugin_AutoContour specifc structures with asymmetric or symmetric margins",
+      "language": "C#",
+      "stars": 1,
+      "updated": "2026-12-04T08:52:26Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "ESAPI_ContourDoseHoles",
+      "url": "https://github.com/Kiragroh/ESAPI_ContourDoseHoles",
+      "description": "BinaryPlugin_Simply contour DoseHoles in calculated plans and planSums",
+      "language": "C#",
+      "stars": 1,
+      "updated": "2026-12-04T08:52:22Z",
+      "topics": [],
+      "archived": true
+    },
+    {
+      "name": "Kiragroh.github.io",
+      "url": "https://github.com/Kiragroh/Kiragroh.github.io",
+      "description": "Personal landing page for Maximilian Grohmann",
+      "language": "HTML",
+      "stars": 1,
+      "updated": "2026-12-07T05:23:34Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "ESAPI_ThreeViews",
+      "url": "https://github.com/Kiragroh/ESAPI_ThreeViews",
+      "description": "Eclipse ESAPI single-file plug-in: axial, coronal and sagittal views with isodose lines or colorwash, structure contours and a 3D render of PTV and organ structures, saved as PNG.",
+      "language": "C#",
+      "stars": 1,
+      "updated": "2026-12-02T11:03:00Z",
+      "topics": [
+        "colorwash",
+        "csharp",
+        "eclipse",
+        "esapi",
+        "isodose",
+        "medical-physics",
+        "radiotherapy"
+      ],
+      "archived": false
+    },
+    {
+      "name": "ESAPI-Runner-Hub",
+      "url": "https://github.com/Kiragroh/ESAPI-Runner-Hub",
+      "description": "Portable vendor-free Windows launcher with fast ESAPI patient search and isolated runner processes",
+      "language": "C#",
+      "stars": 2,
+      "updated": "2026-11-20T09:03:57Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "ClearPlan-OpenSource",
+      "url": "https://github.com/Kiragroh/ClearPlan-OpenSource",
+      "description": "Open-source framework for automated radiotherapy plan review with PQM evaluation, DVH visualization, and failure-mode logging.",
+      "language": "C#",
+      "stars": 9,
+      "updated": "2026-11-25T14:16:21Z",
+      "topics": [
+        "clearplan",
+        "dvh",
+        "esapi",
+        "medical-physics",
+        "quality-assurance",
+        "radiation-therapy"
+      ],
+      "archived": false
+    },
+    {
+      "name": "voxloomMG",
+      "url": "https://github.com/Kiragroh/voxloomMG",
+      "description": "VoxLoom — portable offline transcription with German/English UI, local speaker detection and Word export",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-10-07T14:57:37Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "QuickLook-DicomRT",
+      "url": "https://github.com/Kiragroh/QuickLook-DicomRT",
+      "description": "Fast Windows QuickLook preview for DICOM images and radiotherapy: MPR, RT structures, dose, MLC, DVH, 3D, registration and full tag search.",
+      "language": "C#",
+      "stars": 4,
+      "updated": "2026-11-27T07:47:44Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "iplan-to-dicom",
+      "url": "https://github.com/Kiragroh/iplan-to-dicom",
+      "description": "Local iPlan/XBrain to DICOM-RT archival prototype: single plans, ZIP input, resumable batch and portable Windows GUI",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-11-26T13:27:51Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "offline-backup-guard",
+      "url": "https://github.com/Kiragroh/offline-backup-guard",
+      "description": "Windows desktop and tray app for scheduled USB backups, offline disk protection, file versions and actionable health reports.",
+      "language": "PowerShell",
+      "stars": 0,
+      "updated": "2026-10-30T09:21:14Z",
+      "topics": [
+        "backup",
+        "business-continuity",
+        "powershell",
+        "radiotherapy",
+        "robocopy",
+        "windows"
+      ],
+      "archived": false
+    },
+    {
+      "name": "GPUqueue",
+      "url": "https://github.com/Kiragroh/GPUqueue",
+      "description": "Windows-first reference implementation for coordinating local Ollama requests and managed CUDA jobs on a shared GPU.",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-10-28T21:14:45Z",
+      "topics": [
+        "cuda",
+        "gpu",
+        "job-queue",
+        "ollama",
+        "resource-management",
+        "windows"
+      ],
+      "archived": false
+    },
+    {
+      "name": "codex-resource-desk",
+      "url": "https://github.com/Kiragroh/codex-resource-desk",
+      "description": "Portable Windows resource monitor and guarded local MCP controls for Codex. Independent, native, no telemetry.",
+      "language": "C#",
+      "stars": 0,
+      "updated": "2026-10-13T15:10:47Z",
+      "topics": [
+        "codex",
+        "mcp",
+        "portable",
+        "resource-monitor",
+        "windows",
+        "wpf"
+      ],
+      "archived": false
+    },
+    {
+      "name": "STOPSTORM-VOI-Mapper",
+      "url": "https://github.com/Kiragroh/STOPSTORM-VOI-Mapper",
+      "description": "Local LLM-assisted radiotherapy VOI name proposals with duplicate guards and human review. Research use; no clinical data.",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-10-12T10:01:11Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "stream-player",
+      "url": "https://github.com/Kiragroh/stream-player",
+      "description": "Native portable Windows video player with Google Cast. MP4, MKV, AVI and more.",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-10-10T00:02:13Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "Akki_Custom-Varian-Importer",
+      "url": "https://github.com/Kiragroh/Akki_Custom-Varian-Importer",
+      "description": "Import Dicom files from many patients at once without even opening Eclipse.",
+      "language": "C#",
+      "stars": 8,
+      "updated": "2026-11-22T09:24:55Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "RT-Case-Curator",
+      "url": "https://github.com/Kiragroh/RT-Case-Curator",
+      "description": "Offline desktop GUI for connected DICOM-RT research datasets, structure volumes, registration inventory and de-identification evidence. Synthetic examples only.",
+      "language": "Code",
+      "stars": 0,
+      "updated": "2026-10-06T07:27:21Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "Split-MultiFrame-DICOM",
+      "url": "https://github.com/Kiragroh/Split-MultiFrame-DICOM",
+      "description": "Split Enhanced Multi-Frame DICOM files into single-frame DICOMs. Simple Python script for Varian Eclipse TPS (≤v18) users. No Java/dcm4che required.",
+      "language": "Python",
+      "stars": 7,
+      "updated": "2026-04-14T20:13:32Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "mtpmount-autodrive",
+      "url": "https://github.com/Kiragroh/mtpmount-autodrive",
+      "description": "Automatic Windows drive letters for MTP devices: reconnect, preferred-letter fallback and offline installation. Based on MTPMount.",
+      "language": "C++",
+      "stars": 0,
+      "updated": "2026-10-03T08:24:27Z",
+      "topics": [
+        "android",
+        "dokan",
+        "mtp",
+        "offline-installer",
+        "powershell",
+        "windows"
+      ],
+      "archived": false
+    },
+    {
+      "name": "mr-distortion-phantom",
+      "url": "https://github.com/Kiragroh/mr-distortion-phantom",
+      "description": "Independent CT-referenced MRI distortion phantom analysis with reproducible measurements, figures and research supplements",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-09-26T17:53:44Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "dose-atlas",
+      "url": "https://github.com/Kiragroh/dose-atlas",
+      "description": "Geometry-based cranial SRS dose surrogate: original research weights, interactive GUI and patient-held-out DCA / Elements 4.5 comparisons. Research only.",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-09-27T12:55:16Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "srs-dvh",
+      "url": "https://github.com/Kiragroh/srs-dvh",
+      "description": "3D DVH builder for high-definition, HDSS-like structures: volume-weighted integration, small-target SRS tests and reproducible sampling examples.",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-09-26T17:22:59Z",
+      "topics": [
+        "dvh",
+        "hdss",
+        "medical-physics",
+        "python",
+        "radiotherapy",
+        "stereotactic-radiosurgery"
+      ],
+      "archived": false
+    },
+    {
+      "name": "Python_WinstonLutzAnalyzer",
+      "url": "https://github.com/Kiragroh/Python_WinstonLutzAnalyzer",
+      "description": "GUI for pyLinac WLT for Isocenter-Single-Target and Off-Isocenter-Multi-Target ",
+      "language": "Python",
+      "stars": 1,
+      "updated": "2026-09-25T21:37:00Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "ARIA-API_CustomerRepo",
+      "url": "https://github.com/Kiragroh/ARIA-API_CustomerRepo",
+      "description": "ARIA FHIR API installation experience and guidance",
+      "language": "Python",
+      "stars": 7,
+      "updated": "2026-08-18T08:06:03Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "ARIA18-Throughput-Collector",
+      "url": "https://github.com/Kiragroh/ARIA18-Throughput-Collector",
+      "description": "Portable ARIA 18+ SSRS collector for radiotherapy throughput and clinic comparison",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-09-16T15:27:10Z",
+      "topics": [
+        "aria",
+        "healthcare-analytics",
+        "radiotherapy",
+        "sql-server",
+        "ssrs"
+      ],
+      "archived": false
+    },
+    {
+      "name": "PAM-BAM",
+      "url": "https://github.com/Kiragroh/PAM-BAM",
+      "description": "Read-only PAM and BAM aperture modulation: single and dual layer MLC, Python/RayStation and C#/ESAPI source.",
+      "language": "Python",
+      "stars": 1,
+      "updated": "2026-10-30T09:29:21Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "dicom-srs-analyzer",
+      "url": "https://github.com/Kiragroh/dicom-srs-analyzer",
+      "description": "Automated SRS quality metrics pipeline with 6D shift analysis and DICOM export",
+      "language": "Python",
+      "stars": 2,
+      "updated": "2026-08-26T05:43:07Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "DICOM-RT-Station",
+      "url": "https://github.com/Kiragroh/DICOM-RT-Station",
+      "description": "A comprehensive DICOM RT (Radiation Therapy) plan management application with graphical user interface. This software enables receiving, organizing, and selectively forwarding DICOM RT plans to various DICOM nodes with automated rule-based forwarding capabilities.",
+      "language": "Python",
+      "stars": 9,
+      "updated": "2026-08-13T07:04:48Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "RT-ILS",
+      "url": "https://github.com/Kiragroh/RT-ILS",
+      "description": "Incident Learning System for Radiotherapy",
+      "language": "TypeScript",
+      "stars": 2,
+      "updated": "2024-11-05T09:48:36Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "ESAPI_LatticeHelper",
+      "url": "https://github.com/Kiragroh/ESAPI_LatticeHelper",
+      "description": "Automatic 3D hot/cold LATTICE helper structures for Eclipse ESAPI with PRV-aware placement and structure-limit fallback.",
+      "language": "C#",
+      "stars": 5,
+      "updated": "2026-07-28T12:36:24Z",
+      "topics": [
+        "csharp",
+        "eclipse",
+        "esapi",
+        "lattice-radiotherapy",
+        "medical-physics",
+        "radiotherapy"
+      ],
+      "archived": false
+    },
+    {
+      "name": "RTScope_DicomRT-PlanViewer",
+      "url": "https://github.com/Kiragroh/RTScope_DicomRT-PlanViewer",
+      "description": "Fast RT DICOM plan viewer and research QA workbench with 2D/3D dose visualization, DVH constraint evaluation, target metrics, MLC/BEV review, and offline constraint tables.",
+      "language": "Python",
+      "stars": 2,
+      "updated": "2026-08-13T07:04:41Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "PDF-to-CSV_GUI-Converter",
+      "url": "https://github.com/Kiragroh/PDF-to-CSV_GUI-Converter",
+      "description": "Convert many PDF files to CSV for data mining purposes. Tables remain readable.",
+      "language": "C#",
+      "stars": 2,
+      "updated": "2026-08-13T07:04:53Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "ESAPI_DICOMrt-Mining",
+      "url": "https://github.com/Kiragroh/ESAPI_DICOMrt-Mining",
+      "description": "Excel-driven DICOM-RT bulk export from Varian ARIA via ESAPI and DCMTK.",
+      "language": "C#",
+      "stars": 3,
+      "updated": "2026-08-13T07:04:43Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "visionrt-6d-extraction",
+      "url": "https://github.com/Kiragroh/visionrt-6d-extraction",
+      "description": "Minimal research example for extracting identity-free 6D time series from synthetic VisionRT/AlignRT ARTX archives",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-08-08T11:19:05Z",
+      "topics": [
+        "6d-motion",
+        "alignrt",
+        "artx",
+        "radiotherapy",
+        "sgrt",
+        "visionrt"
+      ],
+      "archived": false
+    },
+    {
+      "name": "ESAPI_Showcase_ComplexScripts",
+      "url": "https://github.com/Kiragroh/ESAPI_Showcase_ComplexScripts",
+      "description": "Screenshots of my often used complex ESAPI-GUI-Scripts. These screenshots should inspire you for your own projects.",
+      "language": "C#",
+      "stars": 10,
+      "updated": "2026-06-27T05:37:02Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "DenoiseAI",
+      "url": "https://github.com/Kiragroh/DenoiseAI",
+      "description": "Local edge-preserving denoising for AI-generated diagrams, posters and UI mockups without redrawing text.",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2026-08-03T11:09:53Z",
+      "topics": [
+        "ai-generated-images",
+        "denoising",
+        "image-processing",
+        "infographic",
+        "opencv",
+        "python",
+        "tkinter"
+      ],
+      "archived": false
+    },
+    {
+      "name": "Python_DICOM-RT-MetricExtractor",
+      "url": "https://github.com/Kiragroh/Python_DICOM-RT-MetricExtractor",
+      "description": "Process DICOM-RT files with a simple GUI to get specified metrics and a nice DVH plot",
+      "language": "Python",
+      "stars": 7,
+      "updated": "2021-01-31T22:04:32Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "brainlab-srs-analytics",
+      "url": "https://github.com/Kiragroh/brainlab-srs-analytics",
+      "description": "Python scripts to extract Brainlab Elements SRS analytics from DICOM/PDF exports to Excel.",
+      "language": "Python",
+      "stars": 2,
+      "updated": "2026-04-24T05:18:12Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "Python_WLT-Demo",
+      "url": "https://github.com/Kiragroh/Python_WLT-Demo",
+      "description": "Executable_WinstonLutzTest-DemoApplication",
+      "language": "Code",
+      "stars": 5,
+      "updated": "2021-01-31T20:26:09Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "ESAPI_ClassLibraryAddons",
+      "url": "https://github.com/Kiragroh/ESAPI_ClassLibraryAddons",
+      "description": "Dependency_The produced EsapiAdoons-v15.dll is a needed dependency for some of my projects.",
+      "language": "C#",
+      "stars": 0,
+      "updated": "2026-06-04T07:33:26Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "Transform_RTSTRUCTwithREG",
+      "url": "https://github.com/Kiragroh/Transform_RTSTRUCTwithREG",
+      "description": "",
+      "language": "C#",
+      "stars": 0,
+      "updated": "2025-12-30T20:59:03Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "STARDUST_RT-SAM2",
+      "url": "https://github.com/Kiragroh/STARDUST_RT-SAM2",
+      "description": "STARDUST_RT-SAM2: AI-powered tumor segmentation & TPS data extraction for radiotherapy.",
+      "language": "Python",
+      "stars": 5,
+      "updated": "2025-04-07T08:33:10Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "Python_EclipseDVH-Export-Combiner",
+      "url": "https://github.com/Kiragroh/Python_EclipseDVH-Export-Combiner",
+      "description": "Convert a bunch of Eclipse DVH-Files to one CSV for further evaluation",
+      "language": "Python",
+      "stars": 5,
+      "updated": "2020-11-27T14:24:15Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "Eclipse_ClinicalGoals_ExcelToXML",
+      "url": "https://github.com/Kiragroh/Eclipse_ClinicalGoals_ExcelToXML",
+      "description": "Excel-first templates and Excel→XML converter for Varian Eclipse Clinical Goals (DoseObjectives). Contains Release bundle with converter and root README.",
+      "language": "Python",
+      "stars": 0,
+      "updated": "2025-08-24T13:20:49Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "DVH-Builder",
+      "url": "https://github.com/Kiragroh/DVH-Builder",
+      "description": "DVH Builder ist eine Webanwendung zur Berechnung und Visualisierung von Dosis-Volumen-Histogrammen (DVH) aus DICOM-RT-Daten",
+      "language": "HTML",
+      "stars": 0,
+      "updated": "2025-01-19T15:27:34Z",
+      "topics": [],
+      "archived": false
+    },
+    {
+      "name": "Kira_DICOM-RT-Anonymizer-MG",
+      "url": "https://github.com/Kiragroh/Kira_DICOM-RT-Anonymizer-MG",
+      "description": "Anonymize DICOM-RT files with ease. UIDs are also anonymized but without losing RT connections.",
+      "language": "Code",
+      "stars": 8,
+      "updated": "2022-04-09T07:39:33Z",
+      "topics": [],
+      "archived": false
     }
   ],
   "publications": [
@@ -191,7 +725,7 @@
       "date": "2026-11",
       "doi": "10.1016/j.tipsro.2026.100453",
       "url": "https://doi.org/10.1016/j.tipsro.2026.100453",
-      "journal": "Technical Innovations &amp; Patient Support in Radiation Oncology",
+      "journal": "Technical Innovations & Patient Support in Radiation Oncology",
       "type": "journal-article"
     },
     {
@@ -237,24 +771,6 @@
       "doi": "10.1016/j.radonc.2026.111375",
       "url": "https://doi.org/10.1016/j.radonc.2026.111375",
       "journal": "Radiotherapy and Oncology",
-      "type": "journal-article"
-    },
-    {
-      "title": "An efficient automated approach for accumulated dose estimation in prostate cancer radiotherapy",
-      "year": "2026",
-      "date": "2026",
-      "doi": "10.1016/j.phro.2026.100942",
-      "url": "https://doi.org/10.1016/j.phro.2026.100942",
-      "journal": "Physics and Imaging in Radiation Oncology",
-      "type": "journal-article"
-    },
-    {
-      "title": "Current practices in peer review in German radiation oncology: a nationwide survey",
-      "year": "2025",
-      "date": "2025-07-24",
-      "doi": "10.1007/s00066-025-02444-6",
-      "url": "https://doi.org/10.1007/s00066-025-02444-6",
-      "journal": "Strahlentherapie und Onkologie",
       "type": "journal-article"
     }
   ]

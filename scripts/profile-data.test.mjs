@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pinnedNamesFromHtml, selectPinned, normalizeDoi, normalizeWorks } from './profile-data.mjs';
-import { renderRepos, renderScripts } from '../profile-view.mjs';
+import { pinnedNamesFromHtml, selectPinned, normalizeDoi, normalizeWorks, decodeEntities } from './profile-data.mjs';
+import { renderRepos, renderCatalog, renderPublications, catalogLayout } from '../profile-view.mjs';
 
 test('only profile pins are selected, in profile order rather than star order', () => {
   const html = '<a href="/Kiragroh/Other"><span class="repo">Other</span></a><ol class="js-pinned-items-reorder-list"><li><a href="/Kiragroh/B"><span class="repo">B</span></a></li><li><a href="/Kiragroh/A"><span class="repo">A</span></a></li></ol>';
@@ -34,13 +34,37 @@ test('ORCID uses full available dates, preferred metadata and unique DOIs', () =
   assert.equal(result[1].url, 'https://doi.org/10.1/early');
 });
 
-test('external metadata is escaped and script disclosures start closed', () => {
-  const repo = {name:'<script>alert(1)</script>', url:'javascript:alert(1)', description:'"<img src=x onerror=alert(1)>', stars:0};
-  const html = renderRepos([repo]);
-  assert.ok(!html.includes('<script>'));
-  assert.ok(!html.includes('href="javascript:'));
-  assert.ok(html.includes('&lt;img'));
-  const details = renderScripts([{id:'esapi',title:'ESAPI',repositories:[repo]}]);
-  assert.ok(details.includes('<details class="script-group">'));
-  assert.ok(!details.includes('<details open'));
+test('external metadata is escaped in every renderer', () => {
+  const repo = {name:'<script>alert(1)</script>', url:'javascript:alert(1)', description:'"<img src=x onerror=alert(1)>', language:'C#', stars:0};
+  for (const html of [renderRepos([repo]), renderCatalog([repo], [repo.name])]) {
+    assert.ok(!html.includes('<script>'));
+    assert.ok(!html.includes('href="javascript:'));
+    assert.ok(html.includes('&lt;'));
+  }
+  assert.ok(renderRepos([repo]).includes('&lt;img'));
+});
+
+test('the catalogue sorts into halls, keeps archived apart and circles only the pins', () => {
+  const catalog = [
+    {name:'b-tool', url:'https://github.com/x/b-tool', language:'C#', stars:1},
+    {name:'a-tool', url:'https://github.com/x/a-tool', language:'C#', stars:5, description:'Plan review helper'},
+    {name:'old', url:'https://github.com/x/old', language:'C#', stars:9, archived:true},
+    {name:'py', url:'https://github.com/x/py', language:'Python', stars:0},
+    {name:'misc', url:'https://github.com/x/misc', language:'Code', stars:0},
+  ];
+  const layout = catalogLayout(catalog).map(group => [group.hall.id, group.repos.map(repo => repo.name)]);
+  assert.deepEqual(layout, [['csharp', ['a-tool', 'b-tool']], ['python', ['py']], ['other', ['misc']], ['archived', ['old']]]);
+  const html = renderCatalog(catalog, ['py']);
+  assert.equal(html.match(/class="ring"/g).length, 1);
+  assert.ok(/class="cell pinned"[^>]*data-name="py python /.test(html));
+  assert.ok(html.includes('class="cell archived"'));
+  // The filter searches name, language and description.
+  assert.ok(html.includes('data-name="a-tool c# plan review helper"'));
+});
+
+test('entities from ORCID are decoded once, then escaped once', () => {
+  assert.equal(decodeEntities('Innovations &amp; Support'), 'Innovations & Support');
+  const html = renderPublications([{title:'T', year:'2026', date:'2026-11', url:'https://doi.org/10.1/x', journal: decodeEntities('A &amp; B')}]);
+  assert.ok(html.includes('A &amp; B'));
+  assert.ok(!html.includes('&amp;amp;'));
 });

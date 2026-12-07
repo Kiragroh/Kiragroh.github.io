@@ -7,7 +7,7 @@ export function pinnedNamesFromHtml(html) {
 }
 
 export function normalizeRepo(repo) {
-  return { name: repo.name, url: repo.html_url, description: repo.description || '', language: repo.language || 'Code', stars: repo.stargazers_count || 0, updated: repo.pushed_at, topics: repo.topics || [] };
+  return { name: repo.name, url: repo.html_url, description: repo.description || '', language: repo.language || 'Code', stars: repo.stargazers_count || 0, updated: repo.pushed_at, topics: repo.topics || [], archived: Boolean(repo.archived) };
 }
 
 export function selectPinned(repos, names) {
@@ -16,6 +16,11 @@ export function selectPinned(repos, names) {
     if (!repo) throw new Error(`Pinned repository missing from API response: ${name}`);
     return normalizeRepo(repo);
   });
+}
+
+// ORCID delivers some titles and journal names with HTML entities already applied.
+export function decodeEntities(value) {
+  return String(value || '').replace(/&(amp|lt|gt|quot|#39|apos);/g, (_, name) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'" }[name]));
 }
 
 export function normalizeDoi(value) {
@@ -32,10 +37,10 @@ export function normalizeWorks(grouped, orcid) {
     const ids = summaries.flatMap(work => work['external-ids']?.['external-id'] || []);
     const doi = normalizeDoi(ids.find(id => String(id['external-id-type']).toLowerCase() === 'doi' && id['external-id-relationship'] !== 'part-of')?.['external-id-value']);
     return {
-      title: String(summary.title?.title?.value || '').replace(/\s+/g, ' ').trim(),
+      title: decodeEntities(summary.title?.title?.value).replace(/\s+/g, ' ').trim(),
       year: date.slice(0, 4), date, doi: doi || null,
       url: doi ? `https://doi.org/${doi}` : summary.url?.value || `https://orcid.org/${orcid}`,
-      journal: summaries.find(work => work['journal-title']?.value)?.['journal-title'].value || '', type: summary.type || '',
+      journal: decodeEntities(summaries.find(work => work['journal-title']?.value)?.['journal-title'].value), type: summary.type || '',
     };
   }).filter(work => work.title).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   const seen = new Set();
